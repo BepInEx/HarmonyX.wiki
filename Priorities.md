@@ -1,5 +1,3 @@
-# Priorities
-
 With Harmony, the order of patches is not linear. A plugin/mod that comes last can still execute first if necessary. For this to work, patches can be annotated with method annotations:
 
 * **[HarmonyPriority(int)]**  
