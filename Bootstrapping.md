@@ -1,5 +1,3 @@
-# Bootstrapping
-
 To instantiate Harmony, you simply call
 
 	var harmony = HarmonyInstance.Create("com.company.project.product"); 
