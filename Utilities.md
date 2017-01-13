@@ -1,4 +1,4 @@
-# Traverse
+#### Traverse
 
 In order to access fields, properties and methods from classes via reflection, Harmony contains a utility called Traverse. Think of it as LINQ for classes.
 
