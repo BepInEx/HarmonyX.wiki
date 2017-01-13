@@ -51,8 +51,8 @@ For more details, please refer to the following sections:
 
 #### Contents
 
+* [[Bootstrapping | Bootstrapping]]
 * [[Patching | Patching]]
 * [[Execution flow | Flow]]
-* [[Bootstrapping | Bootstrapping]]
 * [[Target method annotations | Target-Method-Annotations]]
 * [[Priorities annotations | Priorities]]
