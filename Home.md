@@ -54,4 +54,5 @@ For more details, please refer to the following sections:
 * [[Patching | Patching]]
 * [[Execution flow | Flow]]
 * [[Defining patches | Running]]
-* [[Harmony annotations | Annotations]]
+* [[Target method annotations | Annotations]]
+* [[Priorities annotations | Priorities]]
