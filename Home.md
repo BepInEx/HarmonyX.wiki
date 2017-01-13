@@ -1,6 +1,6 @@
-![Harmony](https://s24.postimg.org/58bl1rz39/logo.png)
-### Documentation
-A library for patching .NET assemblies during runtime.
+![Harmony](https://s24.postimg.org/58bl1rz39/logo.png)  
+A library for patching .NET assemblies during runtime.  
+---
 
 If you develop in C# and your code is loaded as a module/plugin into a host application, you can use Harmony to alter the functionality of all the available assemblies of that application. Where other patch libraries simply allow you to replace the original method, Harmony goes one step further and gives you:
 
@@ -8,11 +8,11 @@ If you develop in C# and your code is loaded as a module/plugin into a host appl
 * Execute your code before and/or after the original method
 * No conflicts with other Harmony patches
 
-#### Prerequisites
+# Prerequisites
 
 Harmony is designed to work with .NET 2.0 and is compatible with Mono which makes it a great way to develop extensions for [Unity](https://unity3d.com) games. It has no other dependencies than .NET 2.0 and will most likely work in other environments too. Harmony was tested on PC, Mac and Linux and support 32- and 64-bit.
 
-#### Quick example
+# Quick example
 
 Here is a very short example on how to patch the method `WindowStack.Add(Window)` in a mod for the game [RimWorld](https://rimworldgame.com) so that it logs the window object to the games debug window:
 
@@ -49,7 +49,7 @@ The important parts that are not RimWorld specific are the two lines inside the 
 
 For more details, please refer to the following sections:
 
-#### Contents
+# Contents
 
 * [[Bootstrapping | Bootstrapping]]
 * [[Patching | Patching]]
