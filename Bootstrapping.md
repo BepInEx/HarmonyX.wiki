@@ -1,4 +1,4 @@
-#### Defining patches
+#### Bootstrapping
 
 To instantiate Harmony, you simply call
 
