@@ -22,3 +22,5 @@ For more control, you can patch like this:
 	var prefix = typeof(MyPatchClass1).GetMethod("SomeMethod");
 	var postfix = typeof(MyPatchClass2).GetMethod("SomeMethod");
 	harmony.Patch(original, prefix, postfix);
+
+Next: [[Patching | Patching]]
