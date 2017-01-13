@@ -72,3 +72,5 @@ a call to `Foo.Bar()` would return "new secret 2" because both plugins register 
 and would be executed after net.example.plugin2 which gives you (for a Postfix) the chance to change the result last. Alternatively, you could annotate with [HarmonyPriority(Priority.Low)] to come after plugin1.
 
 All priority annotations are also valid on the class. This will define the priorities for Prefix and Postfix at the same time.
+
+Next: [[Utilities | Utilities]]
