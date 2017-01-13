@@ -21,4 +21,33 @@ For more control, you can patch like this:
 	var postfix = typeof(MyPatchClass2).GetMethod("SomeMethod");
 	harmony.Patch(original, prefix, postfix);
 
+# Checking for existing patches
+
+If you want to know if a specific method is already patched, you can call `HarmonyInstance.IsPatched(MethodInfo)`:
+
+	var harmony = HarmonyInstance.Create("com.company.project.product"); 
+	var original = typeof(TheClass).GetMethod("TheMethod");
+	var info = harmony.IsPatched(original);
+	if (info == null) return; // not patched
+	foreach (var patch in info.Prefixes)
+	{
+		Console.WriteLine("index: " + patch.index);
+		Console.WriteLine("index: " + patch.owner);
+		Console.WriteLine("index: " + patch.patch);
+		Console.WriteLine("index: " + patch.priority);
+		Console.WriteLine("index: " + patch.before);
+		Console.WriteLine("index: " + patch.after);
+	}
+	foreach (var patch in info.Postfixes)
+	{
+		Console.WriteLine("index: " + patch.index);
+		Console.WriteLine("index: " + patch.owner);
+		Console.WriteLine("index: " + patch.patch);
+		Console.WriteLine("index: " + patch.priority);
+		Console.WriteLine("index: " + patch.before);
+		Console.WriteLine("index: " + patch.after);
+	}
+	// all owners shortcut
+	Console.WriteLine("all owners: " + info.Owners);
+
 Next: [[Patching | Patching]]
