@@ -14,7 +14,7 @@ Harmony is designed to work with .NET 2.0 and is compatible with Mono which make
 
 #### Quick example
 
-Here is a very short example on how to patch the system method `Console.WriteLine` in a mod for the game RimWorld so that its output also goes to the games debug window:
+Here is a very short example on how to patch the system method `Console.WriteLine` in a mod for the game [RimWorld](https://rimworldgame.com) so that its output also goes to the games debug window:
 
 	class Main
 	{
