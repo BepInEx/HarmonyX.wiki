@@ -1,4 +1,4 @@
-#### Harmony patch methods
+# Harmony patch methods
 
 Inside the class Harmony searches for methods with the specific names `TargetMethod()`, `Prepare()`, `Prefix()` or `Postfix()`. Instead of relying on those names, you can also use the method annoations `[HarmonyTargetMethod ]`, `[HarmonyPrepare]`, `[HarmonyPrefix]` or `[HarmonyPostfix]`.
 
@@ -44,7 +44,7 @@ This method defines the code that is executed before the original method. It fol
 
 This method defines the code that is executed after the original method. It follows the guidelines defined in [[Patching|Patching]].
 
-#### Patch method parameters
+# Patch method parameters
 
 Each prefix and postfix gets all parameters of the original method as well as the instance (if original method is not static) and the return value. In order to patch a method your patches need to follow the following principles when defining them:
 
