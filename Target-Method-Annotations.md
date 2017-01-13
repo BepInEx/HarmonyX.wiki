@@ -1,5 +1,3 @@
-# Target method annotations
-
 To indicate that a class contains patch methods it needs to be annotated with at lease one of the following class annotations:
 	
 * [HarmonyPatch(Type)]
