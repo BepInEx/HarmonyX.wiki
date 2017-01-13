@@ -53,6 +53,6 @@ For more details, please refer to the following sections:
 
 * [[Patching | Patching]]
 * [[Execution flow | Flow]]
-* [[Defining patches | Running]]
+* [[Bootstrapping | Bootstrapping]]
 * [[Target method annotations | Target-Method-Annotations]]
 * [[Priorities annotations | Priorities]]
