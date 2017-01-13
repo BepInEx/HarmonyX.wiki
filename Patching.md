@@ -65,3 +65,5 @@ Example:
     
     // postfix
     static void Postfix(Customer customer, ref List<string> result, ref int count, ref Error error)
+
+Next: [[Target method annotations | Target-Method-Annotations]]
