@@ -14,7 +14,7 @@ Harmony is designed to work with .NET 2.0 and is compatible with Mono which make
 
 #### Quick example
 
-Here is a very short example on how to patch the system method `Console.WriteLine` in a mod for the game [RimWorld](https://rimworldgame.com) so that its output also goes to the games debug window:
+Here is a very short example on how to patch the method `WindowStack.Add(Window)` in a mod for the game [RimWorld](https://rimworldgame.com) so that it logs the window object to the games debug window:
 
 	class Main
 	{
@@ -25,13 +25,15 @@ Here is a very short example on how to patch the system method `Console.WriteLin
 		}
 	}
 
-	[HarmonyPatch(typeof(Console))]
-	[HarmonyPatch("WriteLine")]
+	[HarmonyPatch(typeof(WindowStack))]
+	[HarmonyPatch("Add")]
+	[HarmonyPatch(new Type[] { typeof(Window) })]
 	class WriteLinePatch
 	{
-		static void Postfix(ref string msg)
+		static bool Prefix(WindowStack instance, ref Window window)
 		{
-			Log.Warning(msg); // log to RimWorlds debug window
+			Log.Warning("Opening window " + window);
+			return true;
 		}
 	}
 
