@@ -1,4 +1,4 @@
-#### Bootstrapping
+# Bootstrapping
 
 To instantiate Harmony, you simply call
 
@@ -13,7 +13,7 @@ Once you have a Harmony instance, you can delegate the search for patch methods 
 	harmony.PatchAll(typeof(Main).Module); 
 which will search the give module for all classes that are annotated with Harmony annotations. All patches are registered automatically and you're done.
 
-#### Manual patching
+# Manual patching
 
 For more control, you can patch like this:
 
