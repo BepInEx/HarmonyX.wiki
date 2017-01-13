@@ -1,4 +1,4 @@
-### Contents
+#### Contents
 
 1 [[Bootstrapping | Bootstrapping]]  
 2 [[Patching | Patching]]  
