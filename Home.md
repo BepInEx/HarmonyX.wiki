@@ -16,26 +16,36 @@ Harmony is designed to work with .NET 2.0 and is compatible with Mono which make
 
 Here is a very short example on how to patch the method `WindowStack.Add(Window)` in a mod for the game [RimWorld](https://rimworldgame.com) so that it logs the window object to the games debug window:
 
-	class Main
+	using System;
+	using Verse;
+	using Harmony;
+
+	namespace CameraPlus
 	{
-		static Main()
+		[StaticConstructorOnStartup]
+		class Main
 		{
-			var harmony = HarmonyInstance.Create("net.pardeike.rimworld.example1");
-			harmony.PatchAll(typeof(Main).Module);
+			static Main()
+			{
+				var harmony = HarmonyInstance.Create("com.github.harmony.rimworld.mod.example");
+				harmony.PatchAll(typeof(Main).Module);
+			}
+		}
+
+		[HarmonyPatch(typeof(WindowStack))]
+		[HarmonyPatch("Add")]
+		[HarmonyPatch(new Type[] { typeof(Window) })]
+		class Patch
+		{
+			static bool Prefix(WindowStack instance, ref Window window)
+			{
+				Log.Warning("Opening window " + window);
+				return true;
+			}
 		}
 	}
 
-	[HarmonyPatch(typeof(WindowStack))]
-	[HarmonyPatch("Add")]
-	[HarmonyPatch(new Type[] { typeof(Window) })]
-	class WriteLinePatch
-	{
-		static bool Prefix(WindowStack instance, ref Window window)
-		{
-			Log.Warning("Opening window " + window);
-			return true;
-		}
-	}
+The important parts that are not RimWorld specific are the two lines inside the Main() method and the Patch class. The Prefix is always execute before Window.Add() everywhere that method is called and logs the window instance to the RimWorld debug window.
 
 For more details, please refer to the following sections:
 
