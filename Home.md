@@ -49,11 +49,4 @@ The important parts that are not RimWorld specific are the two lines inside the 
 
 For more details, please refer to the following sections:
 
-# Contents
-
-* [[Bootstrapping | Bootstrapping]]
-* [[Patching | Patching]]
-* [[Target method annotations | Target-Method-Annotations]]
-* [[Execution flow | Execution-Flow]]
-* [[Priorities annotations | Priorities]]
-* [[Utilities | Utilities]]
+Next: [[Bootstrapping | Bootstrapping]]
