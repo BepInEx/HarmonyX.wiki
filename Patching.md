@@ -67,11 +67,11 @@ Example:
 	// - wants instance, result and count
 	// - wants to change count
 	// - returns a boolean that controls if original is executed (true) or not (false)
-	static bool Prefix(Customer __instance, List<string> result, ref int count)
+	static bool Prefix(Customer __instance, List<string> __result, ref int count)
 
 	// postfix
 	// - wants result and error
 	// - does not change any of those
-	static void Postfix(List<string> result, Error error)
+	static void Postfix(List<string> __result, Error error)
 
 Next: [[Target method annotations | Target-Method-Annotations]]
