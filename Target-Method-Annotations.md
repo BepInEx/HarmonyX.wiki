@@ -2,9 +2,9 @@ When you use the **PatchAll(Assembly assembly)** call, Harmony will search throu
 
 A typical patch consists of a class with annotations that looks like this:
 
-	**[HarmonyPatch(typeof(SomeTypeHere))]**
-	**[HarmonyPatch("SomeMethodName")]**
-	class SomeReplacementClass
+	[HarmonyPatch(typeof(SomeTypeHere))]
+	[HarmonyPatch("SomeMethodName")]
+	class MyPatchClass
 	{
 		static void Postfix(...)
 		{
@@ -16,13 +16,13 @@ This will annotate the class with enough information to identify the method to p
 
 To indicate that a class contains patch methods it needs to be annotated with at lease one of the following class annotations:
 	
-* [HarmonyPatch(Type)]
+* **[HarmonyPatch(Type)]**
 	Defines the class to be patched
 
-* [HarmonyPatch(string)]
+* **[HarmonyPatch(string)]**
 	Defines the method to be patched
 
-* [HarmonyPatch(Type[])]
+* **[HarmonyPatch(Type[])]**
 	Defines the attributes of the method to be patched
 
 The combination of those annotations defines the target method. Examples:
