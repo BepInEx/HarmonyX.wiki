@@ -4,5 +4,5 @@
 2 [[Patching | Patching]]  
 3 [[Target method annotations | Target-Method-Annotations]]  
 4 [[Execution flow | Execution-Flow]]  
-5 [[Priority annotations | Priorities]]  
+5 [[Priority annotations | Prioritiy-annotations]]  
 6 [[Utilities | Utilities]]
