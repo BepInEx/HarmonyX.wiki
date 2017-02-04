@@ -19,8 +19,9 @@ Here is a very short example on how to patch the method `WindowStack.Add(Window)
 	using System;
 	using Verse;
 	using Harmony;
+	using System.Reflection;
 
-	namespace CameraPlus
+	namespace HarmonyTest
 	{
 		[StaticConstructorOnStartup]
 		class Main
@@ -28,7 +29,7 @@ Here is a very short example on how to patch the method `WindowStack.Add(Window)
 			static Main()
 			{
 				var harmony = HarmonyInstance.Create("com.github.harmony.rimworld.mod.example");
-				harmony.PatchAll(typeof(Main).Module);
+				harmony.PatchAll(Assembly.GetExecutingAssembly());
 			}
 		}
 
@@ -37,10 +38,9 @@ Here is a very short example on how to patch the method `WindowStack.Add(Window)
 		[HarmonyPatch(new Type[] { typeof(Window) })]
 		class Patch
 		{
-			static bool Prefix(WindowStack instance, ref Window window)
+			static void Prefix(Window window)
 			{
-				Log.Warning("Opening window " + window);
-				return true;
+				Log.Warning("Window: " + window);
 			}
 		}
 	}
