@@ -18,4 +18,4 @@ Execution of prefixes and postfixes can explained best with the following pseudo
 
 	return result
 
-Next: [[Priorities annotations | Priorities]]
+Next: [[Priorities annotations | Prioritiy-annotations]]
