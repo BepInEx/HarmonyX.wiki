@@ -6,11 +6,13 @@ Inside the class Harmony searches for methods with the specific names `TargetMet
 
 Most of the times, you will use a combination of `HarmonyPatch()` annotations on the class to define the method you want to patch. Sometimes though, it is necessary to calculate the method with code. For this, Harmony searches for a method called
 
-	static MethodInfo TargetMethod()
-	static MethodInfo TargetMethod(Harmony instance)
-	// or
-	[HarmonyTargetMethod]
-	static MethodInfo CalculateMethod(...)
+```csharp
+static MethodInfo TargetMethod()
+static MethodInfo TargetMethod(Harmony instance)
+// or
+[HarmonyTargetMethod]
+static MethodInfo CalculateMethod(...)
+```
 	
 That method, if it exists, is expected to return a `MethodInfo` of the method to be patched. You can optionally receive the harmony instance if you want to run other Harmony methods inside your code.
 
@@ -18,29 +20,35 @@ That method, if it exists, is expected to return a `MethodInfo` of the method to
 
 Before the patching, Harmony gives you a chance to prepare your state. For this, Harmony searches for a method called
 
-	static bool Prepare()
-	static bool Prepare(Harmony instance)
-	// or
-	[HarmonyPrepare]
-	static bool MyInitializer(...)
+```csharp
+static bool Prepare()
+static bool Prepare(Harmony instance)
+// or
+[HarmonyPrepare]
+static bool MyInitializer(...)
+```
 	
 That method, if it exists, is expected to return a boolean that controls if patching will happen. You can optionally receive the harmony instance if you want to run other Harmony methods inside your code.
 
 **Prefix** (Optional)
 
-	static bool Prefix(...)
-	// or
-	[HarmonyPrefix]
-	static bool MyPrefix(...)
+```csharp
+static bool Prefix(...)
+// or
+[HarmonyPrefix]
+static bool MyPrefix(...)
+```
 
 This method defines the code that is executed before the original method. It follows the guidelines defined in [[Patching]](Patching)
 
 **Postfix** (Optional)
 
-	static bool Postfix(...)
-	// or
-	[HarmonyPostfix]
-	static bool MyPostfix(...)
+```csharp
+static bool Postfix(...)
+// or
+[HarmonyPostfix]
+static bool MyPostfix(...)
+```
 
 This method defines the code that is executed after the original method. It follows the guidelines defined in [[Patching|Patching]].
 
@@ -60,18 +68,20 @@ Each prefix and postfix can get all the parameters of the original method as wel
 
 Example:
     
-	// original method in class Customer
-	private List<string> getNames(int count, out Error error)
+```csharp
+// original method in class Customer
+private List<string> getNames(int count, out Error error)
 
-	// prefix
-	// - wants instance, result and count
-	// - wants to change count
-	// - returns a boolean that controls if original is executed (true) or not (false)
-	static bool Prefix(Customer __instance, List<string> __result, ref int count)
+// prefix
+// - wants instance, result and count
+// - wants to change count
+// - returns a boolean that controls if original is executed (true) or not (false)
+static bool Prefix(Customer __instance, List<string> __result, ref int count)
 
-	// postfix
-	// - wants result and error
-	// - does not change any of those
-	static void Postfix(List<string> __result, Error error)
+// postfix
+// - wants result and error
+// - does not change any of those
+static void Postfix(List<string> __result, Error error)
+```
 
 Next: [[Target method annotations | Target-Method-Annotations]]
