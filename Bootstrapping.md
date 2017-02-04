@@ -11,7 +11,7 @@ Once you have a Harmony instance, you can delegate the search for patch methods 
 	harmony.PatchAll(Assembly.GetExecutingAssembly());
 which will search the give assembly for all classes that are annotated with Harmony annotations. All patches are registered automatically and you're done.
 
-# Manual patching
+### Manual patching
 
 For more control, you can patch like this:
 
@@ -21,7 +21,7 @@ For more control, you can patch like this:
 	var postfix = typeof(MyPatchClass2).GetMethod("SomeMethod");
 	harmony.Patch(original, new HarmonyMethod(prefix), new HarmonyMethod(postfix));
 
-# Checking for existing patches
+### Checking for existing patches
 
 If you want to know if a specific method is already patched, you can call `HarmonyInstance.IsPatched(MethodInfo)`:
 
