@@ -19,7 +19,7 @@ For more control, you can patch like this:
 	var original = typeof(TheClass).GetMethod("TheMethod");
 	var prefix = typeof(MyPatchClass1).GetMethod("SomeMethod");
 	var postfix = typeof(MyPatchClass2).GetMethod("SomeMethod");
-	harmony.Patch(original, prefix, postfix);
+	harmony.Patch(original, new HarmonyMethod(prefix), new HarmonyMethod(postfix));
 
 # Checking for existing patches
 
