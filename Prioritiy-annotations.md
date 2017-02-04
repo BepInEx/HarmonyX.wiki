@@ -13,59 +13,67 @@ Example:
 
 Given the following method:
 
-	class Foo
+```csharp
+class Foo
+{
+	static string Bar()
 	{
-		static string Bar()
-		{
-			return "secret";
-		}
+		return "secret";
 	}
+}
+```
 
 and **Plugin 1**
 
-	var harmony = HarmonyInstance.Create("net.example.plugin1");
-	harmony.PatchAll(typeof(Main).Module);
+```csharp
+var harmony = HarmonyInstance.Create("net.example.plugin1");
+harmony.PatchAll(typeof(Main).Module);
 
-	[HarmonyPatch(typeof(Foo))]
-	[HarmonyPatch("Bar")]
-	class MyPatch
+[HarmonyPatch(typeof(Foo))]
+[HarmonyPatch("Bar")]
+class MyPatch
+{
+	static void Postfix(ref result)
 	{
-		static void Postfix(ref result)
-		{
-			result = "new secret 1";
-		}
+		result = "new secret 1";
 	}
+}
+```
 
 and **Plugin 2**
 
-	var harmony = HarmonyInstance.Create("net.example.plugin2");
-	harmony.PatchAll(typeof(Main).Module);
+```csharp
+var harmony = HarmonyInstance.Create("net.example.plugin2");
+harmony.PatchAll(typeof(Main).Module);
 
-	[HarmonyPatch(typeof(Foo))]
-	[HarmonyPatch("Bar")]
-	class MyPatch
+[HarmonyPatch(typeof(Foo))]
+[HarmonyPatch("Bar")]
+class MyPatch
+{
+	static void Postfix(ref result)
 	{
-		static void Postfix(ref result)
-		{
-			result = "new secret 2";
-		}
+		result = "new secret 2";
 	}
+}
+```
 
 a call to `Foo.Bar()` would return "new secret 2" because both plugins register their Postfix with the same priority and so the second Postfix overrides the result of the first one. As an author of Plugin 1, you could rewrite your code to
 
-	var harmony = HarmonyInstance.Create("net.example.plugin1");
-	harmony.PatchAll(typeof(Main).Module);
+```csharp
+var harmony = HarmonyInstance.Create("net.example.plugin1");
+harmony.PatchAll(typeof(Main).Module);
 
-	[HarmonyPatch(typeof(Foo))]
-	[HarmonyPatch("Bar")]
-	class MyPatch
+[HarmonyPatch(typeof(Foo))]
+[HarmonyPatch("Bar")]
+class MyPatch
+{
+	[HarmonyAfter(new string[] { "net.example.plugin2" })]
+	static void Postfix(ref result)
 	{
-		[HarmonyAfter(new string[] { "net.example.plugin2" })]
-		static void Postfix(ref result)
-		{
-			result = "new secret 1";
-		}
+		result = "new secret 1";
 	}
+}
+```
 
 and would be executed after net.example.plugin2 which gives you (for a Postfix) the chance to change the result last. Alternatively, you could annotate with [HarmonyPriority(Priority.Low)] to come after plugin1.
 
