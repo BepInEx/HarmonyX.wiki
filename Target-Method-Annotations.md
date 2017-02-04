@@ -19,7 +19,7 @@ To indicate that a class contains patch methods it needs to be annotated with at
 * **[HarmonyPatch(Type)]**
 	Defines the class to be patched
 
-* **[HarmonyPatch(string)]**
+* **[HarmonyPatch(String)]**
 	Defines the method to be patched
 
 * **[HarmonyPatch(Type[])]**
@@ -27,20 +27,22 @@ To indicate that a class contains patch methods it needs to be annotated with at
 
 The combination of those annotations defines the target method. Examples:
 
-Method **string.ToUpper()**
+To patch method **String.ToUpper()** :
 
-	[HarmonyPatch(typeof(string))]
+	[HarmonyPatch(typeof(String))]
 	[HarmonyPatch("ToUpper")]
 
-Property **Account** in class **MyClass**
+To patch property **Account** in class **MyClass** :
 
 	[HarmonyPatch(typeof(MyClass))]
 	[HarmonyPatch("get_Account")]
 
-Method **list.CopyTo(string[], int)**
+To patch method **list.CopyTo(string[], int)** :
 
-	[HarmonyPatch(typeof(string))]
+	[HarmonyPatch(typeof(String))]
 	[HarmonyPatch("CopyTo")]
-	[HarmonyPatch(new Type[] { typeof(string[]), typeof(int) })]
+	[HarmonyPatch(new Type[] { typeof(String[]), typeof(int) })]
+
+Patch classes can be public or private, static or not. Patch methods can be public or private but must be static since the patched original method does not have any reference to an instance of your patch class. If you use the manual way to specify the patch methods, your patch methods can even be DynamicMethod's.
 
 Next: [[Execution flow | Execution-Flow]]
