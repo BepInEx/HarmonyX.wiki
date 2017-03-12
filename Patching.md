@@ -1,6 +1,6 @@
 ### Patch methods
 
-Inside the class Harmony searches for methods with the specific names `TargetMethod()`, `Prepare()`, `Prefix()` or `Postfix()`. Instead of relying on those names, you can also use the method annoations `[HarmonyTargetMethod]`, `[HarmonyPrepare]`, `[HarmonyPrefix]` or `[HarmonyPostfix]`.
+Inside the class Harmony searches for methods with the specific names `TargetMethod()`, `Prepare()`, `Prefix()`, `Postfix()` or ? `Transpiler()`. Instead of relying on those names, you can also use the method annoations `[HarmonyTargetMethod]`, `[HarmonyPrepare]`, `[HarmonyPrefix]`, `[HarmonyPostfix]` or `[HarmonyTranspiler]`.
 
 **TargetMethod** (Optional)
 
@@ -39,7 +39,7 @@ static bool Prefix(...)
 static bool MyPrefix(...)
 ```
 
-This method defines the code that is executed before the original method. It follows the guidelines defined in [[Patching]](Patching)
+This method defines the code that is executed before the original method. Execution will be skipped if an earlier prefix indicates it wants to skip the original method. It follows the guidelines defined in [[Patching|Patching]].
 
 **Postfix** (Optional)
 
@@ -50,7 +50,18 @@ static bool Postfix(...)
 static bool MyPostfix(...)
 ```
 
-This method defines the code that is executed after the original method. It follows the guidelines defined in [[Patching|Patching]].
+This method defines the code that is executed after the original method. This is a good place to execute code that always needs execution. It follows the guidelines defined in [[Patching|Patching]].
+
+**Transpiler** (Optional)
+
+```csharp
+static IEnumerable<CodeInstruction> Transpiler(...)
+// or
+[HarmonyTranspiler]
+static IEnumerable<CodeInstruction> MyTranspiler(...)
+```
+
+This method defines the transpiler that modifies the code of the original method. Use this in the advanced case where you want to modify the original methods IL codes. It follows the guidelines defined in [[Patching|Patching]].
 
 ### Patch parameters
 
@@ -61,10 +72,17 @@ Each prefix and postfix can get all the parameters of the original method as wel
 * A postfix patch has a return signature of **void**
 * Patches can use a parameter named **__instance** to access the instance value if original method is not static
 * Patches can use a parameter named **__result** to access the returned value (prefixes get default value)
+* Patches can use a parameter named **__state** to store information in the prefix method that can be accessed again in the postfix method. Think of it as a local variable. It can be any type and you are responsible to initialize its value in the prefix
 * Patches can define only those parameters they want to access (no need to define all)
 * Patch parameters must use the **exact** same name and type as the original method
 * Patches can either get parameters normally or by declaring any parameter **ref** (for manipulation)
 * Prefix will not be able to get any out parameters
+
+Transpilers can have two optional parameters:
+
+* A parameter of type ILGenerator that will be set to the current IL code generator
+* A parameter of type MethodBase that will be set to the current original method being patched
+* They must contain one parameter of type IEnumerable<CodeInstruction> that will be used to pass the IL codes to it
 
 Example:
     
@@ -82,6 +100,10 @@ static bool Prefix(Customer __instance, List<string> __result, ref int count)
 // - wants result and error
 // - does not change any of those
 static void Postfix(List<string> __result, Error error)
+
+// transpiler
+// - wants to use original method
+static IEnumerable<CodeInstruction> Transpiler(MethodBase original, IEnumerable<CodeInstruction> instructions)
 ```
 
 Next: [[Target method annotations | Target-Method-Annotations]]
