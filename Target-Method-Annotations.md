@@ -22,14 +22,19 @@ This will annotate the class with enough information to identify the method to p
 
 To indicate that a class contains patch methods it needs to be annotated with at lease one of the following class annotations:
 	
-* **[HarmonyPatch(Type)]**
-	Defines the type that contains the method to be patched
+* **[HarmonyPatch(Type, Type[])]**
+	Defines the type that contains the method to be patched (optional Type[] for generics)
 
 * **[HarmonyPatch(String)]**
 	Defines the method to be patched by name
 
 * **[HarmonyPatch(Type[])]**
 	Defines the attributes of the method to be patched (only necessary if multiple methods with the same name exist)
+
+Additionally to repeating the basic annotations, the following shortcut can be used:
+
+* **[HarmonyPatch(Type, String, Type[])]**
+	Defines the type and method to be patched in a single annotation
 
 ### Combining annotations
 
@@ -55,6 +60,10 @@ To patch method **list.CopyTo(string[], int)** :
 [HarmonyPatch(typeof(String))]
 [HarmonyPatch("CopyTo")]
 [HarmonyPatch(new Type[] { typeof(String[]), typeof(int) })]
+
+//or
+
+[HarmonyPatch(typeof(String), "CopyTo", new Type[] { typeof(String[]), typeof(int) })]
 ```
 
 Patch classes can be public or private, static or not. Patch methods can be public or private but must be static since the patched original method does not have any reference to an instance of your patch class. If you use the manual way to specify the patch methods, your patch methods can even be DynamicMethod's.
