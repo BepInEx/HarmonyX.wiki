@@ -4,7 +4,6 @@ Execution of prefixes and postfixes can explained best with the following pseudo
 
 	run = true
 	result = null;
-	// set all out parameters to their default value (i.e. error = null)
 
 	if (run) run = Prefix1(...)
 	if (run) run = Prefix2(...)
