@@ -54,16 +54,16 @@ To patch property **Account** in class **MyClass** :
 [HarmonyPatch("get_Account")]
 ```
 
-To patch method **list.CopyTo(string[], int)** :
+To patch method **String.IndexOf(char, int)** :
 
 ```csharp
 [HarmonyPatch(typeof(String))]
-[HarmonyPatch("CopyTo")]
-[HarmonyPatch(new Type[] { typeof(String[]), typeof(int) })]
+[HarmonyPatch("IndexOf")]
+[HarmonyPatch(new Type[] { typeof(char), typeof(int) })]
 
 //or
 
-[HarmonyPatch(typeof(String), "CopyTo", new Type[] { typeof(String[]), typeof(int) })]
+[HarmonyPatch(typeof(String), "IndexOf", new Type[] { typeof(char), typeof(int) })]
 ```
 
 Patch classes can be public or private, static or not. Patch methods can be public or private but must be static since the patched original method does not have any reference to an instance of your patch class. If you use the manual way to specify the patch methods, your patch methods can even be DynamicMethod's.
