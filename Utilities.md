@@ -1,3 +1,20 @@
+### AccessTools
+
+To simplify reflections, Harmony has a helper class called AccessTools. Here are the most commonly used methods:
+
+```csharp
+public static BindingFlags all = ....
+public static Type TypeByName(string name)
+public static FieldInfo Field(Type type, string name)
+public static PropertyInfo Property(Type type, string name)
+public static MethodInfo Method(Type type, string name, Type[] parameters = null, Type[] generics = null)
+public static ConstructorInfo Constructor(Type type, Type[] parameters = null)
+public static Type Inner(Type type, string name)
+public static Type FirstInner(Type type, Func<Type, bool> predicate)
+```
+
+Any of these methods use the **all** BindingFlags definition and thus work on anything regardless if it is public, private, static or else.
+
 ### Traverse
 
 In order to access fields, properties and methods from classes via reflection, Harmony contains a utility called Traverse. Think of it as LINQ for classes.
