@@ -17,7 +17,37 @@ Any of these methods use the **all** BindingFlags definition and thus work on an
 
 ### Traverse
 
-In order to access fields, properties and methods from classes via reflection, Harmony contains a utility called Traverse. Think of it as LINQ for classes.
+In order to access fields, properties and methods from classes via reflection, Harmony contains a utility called Traverse. Think of it as LINQ for classes. Here are the main methods:
+
+```csharp
+// starting from a type or instance
+public static Traverse Create(Type type)
+public static Traverse Create<T>()
+public static Traverse CreateWithType(string name)
+
+// digging deeper
+public Traverse Type(string name)
+public Traverse Field(string name)
+public Traverse Property(string name, object[] index = null)
+public Traverse Method(string name, params object[] arguments)
+public Traverse Method(string name, Type[] paramTypes, object[] arguments = null)
+
+// calling getter or method
+public object GetValue()
+public T GetValue<T>()
+public object GetValue(params object[] arguments)
+public T GetValue<T>(params object[] arguments)
+public override string ToString()
+
+// calling setter
+public Traverse SetValue(object value)
+
+// iterating
+public static void IterateFields(object source, Action<Traverse> action)
+public static void IterateFields(object source, object target, Action<Traverse, Traverse> action)
+public static void IterateProperties(object source, Action<Traverse> action)
+public static void IterateProperties(object source, object target, Action<Traverse, Traverse> action)
+```
 
 Example:
 
