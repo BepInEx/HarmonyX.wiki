@@ -77,6 +77,6 @@ class MyPatch
 
 and would be executed after net.example.plugin2 which gives you (for a Postfix) the chance to change the result last. Alternatively, you could annotate with [HarmonyPriority(Priority.Low)] to come after plugin1.
 
-All priority annotations are also valid on the class. This will define the priorities for Prefix and Postfix at the same time.
+All priority annotations are also valid on the class. This will define the priorities for all contained patch methods at the same time.
 
 Next: [[Utilities | Utilities]]
