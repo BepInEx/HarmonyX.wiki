@@ -63,3 +63,18 @@ Console.WriteLine(foo.GetSecret()); // outputs WORLD
 ```
 
 Although most fields, properties and methods in that class hierarchy are private, Traverse can easily access anything. It has build-in null protection and propagates null as a result if any of the intermediates would encounter null. It works with static types and caches lookups which makes it pretty fast.
+
+### FileLog
+
+For simple and quick logging, Harmony uses a tool class FileLog. It has three methods:
+
+```csharp
+public static void Log(string str)
+// Creates a new log file called "harmony.log.txt" on the computers Desktop (if it not already exists) and appends *str* to it. 
+
+public static void Reset()
+// Deletes the log file.
+
+public static unsafe void LogBytes(long ptr, int len)
+// Same as Log(string str) but logs a hex dump and md5 hash.
+```
