@@ -30,6 +30,17 @@ harmony.Patch(original, new HarmonyMethod(prefix), new HarmonyMethod(postfix));
 
 ### Checking for existing patches
 
+To get a list of already patched methods, you call
+
+```csharp
+var harmony = HarmonyInstance.Create("com.company.project.product"); 
+var methods = harmony.GetPatchedMethods();
+foreach (var method in methods)
+{
+	//...
+}
+```
+
 If you want to know if a specific method is already patched, you can call `HarmonyInstance.IsPatched(MethodInfo)`:
 
 ```csharp
@@ -48,12 +59,11 @@ foreach (var patch in info.Prefixes)
 }
 foreach (var patch in info.Postfixes)
 {
-	Console.WriteLine("index: " + patch.index);
-	Console.WriteLine("index: " + patch.owner);
-	Console.WriteLine("index: " + patch.patch);
-	Console.WriteLine("index: " + patch.priority);
-	Console.WriteLine("index: " + patch.before);
-	Console.WriteLine("index: " + patch.after);
+	//...
+}
+foreach (var patch in info.Transpilers)
+{
+	//...
 }
 // all owners shortcut
 Console.WriteLine("all owners: " + info.Owners);
