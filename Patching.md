@@ -1,6 +1,6 @@
 ### Patch methods
 
-Inside the class Harmony searches for methods with the specific names `TargetMethod()`, `Prepare()`, `Prefix()`, `Postfix()` or ? `Transpiler()`. Instead of relying on those names, you can also use the method annoations `[HarmonyTargetMethod]`, `[HarmonyPrepare]`, `[HarmonyPrefix]`, `[HarmonyPostfix]` or `[HarmonyTranspiler]`.
+Inside the class Harmony searches for methods with the specific names `TargetMethod()`, `Prepare()`, `Prefix()`, `Postfix()` or `Transpiler()`. Instead of relying on those names, you can also use the method annoations `[HarmonyTargetMethod]`, `[HarmonyPrepare]`, `[HarmonyPrefix]`, `[HarmonyPostfix]` or `[HarmonyTranspiler]`.
 
 **TargetMethod** (Optional)
 
