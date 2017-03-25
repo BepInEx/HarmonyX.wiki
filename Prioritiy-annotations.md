@@ -27,7 +27,7 @@ and **Plugin 1**
 
 ```csharp
 var harmony = HarmonyInstance.Create("net.example.plugin1");
-harmony.PatchAll(typeof(Main).Module);
+harmony.PatchAll(Assembly.GetExecutingAssembly());
 
 [HarmonyPatch(typeof(Foo))]
 [HarmonyPatch("Bar")]
@@ -44,7 +44,7 @@ and **Plugin 2**
 
 ```csharp
 var harmony = HarmonyInstance.Create("net.example.plugin2");
-harmony.PatchAll(typeof(Main).Module);
+harmony.PatchAll(Assembly.GetExecutingAssembly());
 
 [HarmonyPatch(typeof(Foo))]
 [HarmonyPatch("Bar")]
@@ -61,7 +61,7 @@ a call to `Foo.Bar()` would return "new secret 2" because both plugins register 
 
 ```csharp
 var harmony = HarmonyInstance.Create("net.example.plugin1");
-harmony.PatchAll(typeof(Main).Module);
+harmony.PatchAll(Assembly.GetExecutingAssembly());
 
 [HarmonyPatch(typeof(Foo))]
 [HarmonyPatch("Bar")]
