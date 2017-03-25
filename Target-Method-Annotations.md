@@ -16,7 +16,7 @@ class MyPatchClass
 }
 ```
 
-This will annotate the class with enough information to identify the method to patch. Usually, you will have one class for each method that you want to patch. Inside that class, you define a **Prefix** and/or a **Postfix** method. Harmony will find them by their name. If you annotate those methods you can even have different names.
+This will annotate the class with enough information to identify the method to patch. Usually, you will have one class for each method that you want to patch. Inside that class, you define a combination of **Prefix**, **Postfix** or **Transpiler** methods. Harmony will find them by their name. If you annotate those methods you can even have different names.
 
 ### Annotation types
 
@@ -27,6 +27,9 @@ To indicate that a class contains patch methods it needs to be annotated with at
 
 * **[HarmonyPatch(String)]**
 	Defines the method to be patched by name
+
+* **[HarmonyPatch(String, PropertyMethod)]**
+	Defines the property to be patched by name
 
 * **[HarmonyPatch(Type[])]**
 	Defines the attributes of the method to be patched (only necessary if multiple methods with the same name exist)
@@ -47,11 +50,11 @@ To patch method **String.ToUpper()** :
 [HarmonyPatch("ToUpper")]
 ```
 
-To patch property **Account** in class **MyClass** :
+To patch the setter for a property **Account** in class **MyClass** :
 
 ```csharp
 [HarmonyPatch(typeof(MyClass))]
-[HarmonyPatch("get_Account")]
+[HarmonyPatch("Account", PropertyMethod.Setter)]
 ```
 
 To patch method **String.IndexOf(char, int)** :
