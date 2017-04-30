@@ -76,6 +76,7 @@ Each prefix and postfix can get all the parameters of the original method as wel
 * Patches can define only those parameters they want to access (no need to define all)
 * Patch parameters must use the **exact** same name and type as the original method
 * Patches can either get parameters normally or by declaring any parameter **ref** (for manipulation)
+* Structs are passed **by ref** to the **__instance** parameter to avoid the overhead of passing them by value
 * Prefix will not be able to get any out parameters
 
 Transpilers can have two optional parameters:
