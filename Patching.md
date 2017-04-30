@@ -70,13 +70,12 @@ Each prefix and postfix can get all the parameters of the original method as wel
 * A patch must be a **static** method
 * A prefix patch has a return signature of **void** or **bool**
 * A postfix patch has a return signature of **void**
-* Patches can use a parameter named **__instance** to access the instance value if original method is not static
+* Patches can use a parameter named **__instance** to access the instance value if original method is not static. Structs are passed **by ref** to avoid the overhead of passing them by value
 * Patches can use a parameter named **__result** to access the returned value (prefixes get default value)
 * Patches can use a parameter named **__state** to store information in the prefix method that can be accessed again in the postfix method. Think of it as a local variable. It can be any type and you are responsible to initialize its value in the prefix
 * Patches can define only those parameters they want to access (no need to define all)
 * Patch parameters must use the **exact** same name and type as the original method
 * Patches can either get parameters normally or by declaring any parameter **ref** (for manipulation)
-* Structs are passed **by ref** to the **__instance** parameter to avoid the overhead of passing them by value
 * Prefix will not be able to get any out parameters
 
 Transpilers can have two optional parameters:
