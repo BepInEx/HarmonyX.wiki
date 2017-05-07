@@ -44,10 +44,10 @@ This method defines the code that is executed before the original method. Execut
 **Postfix** (Optional)
 
 ```csharp
-static bool Postfix(...)
+static void Postfix(...)
 // or
 [HarmonyPostfix]
-static bool MyPostfix(...)
+static void MyPostfix(...)
 ```
 
 This method defines the code that is executed after the original method. This is a good place to execute code that always needs execution. It follows the guidelines defined in [[Patching|Patching]].
