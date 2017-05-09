@@ -55,10 +55,10 @@ This method defines the code that is executed after the original method. This is
 **Transpiler** (Optional)
 
 ```csharp
-static IEnumerable<CodeInstruction> Transpiler(...)
+static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instr, ...)
 // or
 [HarmonyTranspiler]
-static IEnumerable<CodeInstruction> MyTranspiler(...)
+static IEnumerable<CodeInstruction> MyTranspiler(IEnumerable<CodeInstruction> instr, ...)
 ```
 
 This method defines the transpiler that modifies the code of the original method. Use this in the advanced case where you want to modify the original methods IL codes. It follows the guidelines defined in [[Patching|Patching]].
@@ -80,9 +80,9 @@ Each prefix and postfix can get all the parameters of the original method as wel
 
 Transpilers can have two optional parameters:
 
-* A parameter of type ILGenerator that will be set to the current IL code generator
-* A parameter of type MethodBase that will be set to the current original method being patched
-* They must contain one parameter of type IEnumerable<CodeInstruction> that will be used to pass the IL codes to it
+* A parameter of type `ILGenerator` that will be set to the current IL code generator
+* A parameter of type `MethodBase` that will be set to the current original method being patched
+* They must contain one parameter of type `IEnumerable<CodeInstruction>` that will be used to pass the IL codes to it
 
 Example:
     
