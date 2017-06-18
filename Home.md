@@ -13,6 +13,8 @@ If you develop in C# and your code is loaded as a module/plugin into a host appl
 
 Harmony is designed to work with a minimum requirement of .NET 2.0 and is compatible with Mono which makes it a great way to develop extensions for [Unity](https://unity3d.com) games. It has no other dependencies and will most likely work in other environments too. Harmony was tested on PC, Mac and Linux and support 32- and 64-bit. For a typical Unity target, simply set your project to .Net 3.5 or Mono 2.x and include the Harmony dll.
 
+Support for .NET Core in all its versions is upcoming and currently being tested. Stay tuned!
+
 Add the Harmony dll to your project and merge it into your final dll with a tool like ILMerge. Alternatively, let your IDE copy the dll to your assembly folder and make sure it is loaded early (for that, the dll is already conveniently named 0Harmony.dll).
 
 ### Quick example
