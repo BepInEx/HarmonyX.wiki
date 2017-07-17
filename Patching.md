@@ -8,7 +8,7 @@ Most of the times, you will use a combination of `HarmonyPatch()` annotations on
 
 ```csharp
 static MethodInfo TargetMethod()
-static MethodInfo TargetMethod(Harmony instance)
+static MethodInfo TargetMethod(HarmonyInstance instance)
 // or
 [HarmonyTargetMethod]
 static MethodInfo CalculateMethod(...)
@@ -22,7 +22,7 @@ Before the patching, Harmony gives you a chance to prepare your state. For this,
 
 ```csharp
 static bool Prepare()
-static bool Prepare(Harmony instance)
+static bool Prepare(HarmonyInstance instance)
 // or
 [HarmonyPrepare]
 static bool MyInitializer(...)
