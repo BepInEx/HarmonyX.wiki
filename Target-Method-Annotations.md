@@ -71,6 +71,15 @@ To patch method **String.IndexOf(char, int)** :
 
 Patch classes can be public or private, static or not. Patch methods can be public or private but must be static since the patched original method does not have any reference to an instance of your patch class. If you use the manual way to specify the patch methods, your patch methods can even be DynamicMethod's.
 
+### Constructors
+
+To patch constructors, do not use the method name ".ctor". Instead, omit the method name completely and only specify the argument types. Example:
+
+```cshapr
+[HarmonyPatch(typeof(TestClass))]
+[HarmonyPatch(new Type[] { })]
+```
+
 ### Generic Methods
 
 To patch methods with generic signatures, you need to patch specific versions of the method. It is impossible to patch a method in a generic way. Example: AddItem(**T** item) cannot be patched directly but you can define one patch for i.e. AddItem(**string** item) and one for AddItem(**int** item). Pro tip: to patch a large number of variations, create your patches dynamically.
