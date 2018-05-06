@@ -73,7 +73,7 @@ Each prefix and postfix can get all the parameters of the original method as wel
 * Patches can use a parameter named **__instance** to access the instance value if original method is not static
 * Patches can use a parameter named **__result** to access the returned value (prefixes get default value)
 * Patches can use a parameter named **__state** to store information in the prefix method that can be accessed again in the postfix method. Think of it as a local variable. It can be any type and you are responsible to initialize its value in the prefix
-* Parameter names starting with three underscores, for example **___someField**, will be populated with the value of the field on the instance that has the same name (minus the underscores)
+* Parameter names starting with three underscores, for example **___someField**, can be used to read and write (with 'ref') private fields on the instance that has the same name (minus the underscores)
 * Patches can define only those parameters they want to access (no need to define all)
 * Patch parameters must use the **exact** same name and type as the original method (*object* is ok too)
 * Patches can either get parameters normally or by declaring any parameter **ref** (for manipulation)
