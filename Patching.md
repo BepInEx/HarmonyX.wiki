@@ -68,16 +68,18 @@ This method defines the transpiler that modifies the code of the original method
 Each prefix and postfix can get all the parameters of the original method as well as the instance (if original method is not static) and the return value. In order to patch a method your patches need to follow the following principles when defining them:
 
 * A patch must be a **static** method
-* A prefix patch has a return signature of **void** or **bool**
-* A postfix patch has a return signature of **void**
-* Patches can use a parameter named **__instance** to access the instance value if original method is not static. Structs are passed **by ref** to avoid the overhead of passing them by value
+* A prefix patch has a return type of **void** or **bool**
+* A postfix patch has a return type of **void** or the return signature must match the type of the **first** parameter (passthrough mode)
+* Patches can use a parameter named **__instance** to access the instance value if original method is not static
 * Patches can use a parameter named **__result** to access the returned value (prefixes get default value)
 * Patches can use a parameter named **__state** to store information in the prefix method that can be accessed again in the postfix method. Think of it as a local variable. It can be any type and you are responsible to initialize its value in the prefix
+* Parameter names starting with three underscores, for example **___someField**, will be populated with the value of the field on the instance that has the same name (minus the underscores)
 * Patches can define only those parameters they want to access (no need to define all)
-* Patch parameters must use the **exact** same name and type as the original method
+* Patch parameters must use the **exact** same name and type as the original method (*object* is ok too)
 * Patches can either get parameters normally or by declaring any parameter **ref** (for manipulation)
+* To allow patch reusing, one can inject the original method by using a parameter named **__originalMethod**
 
-Transpilers can have two optional parameters:
+Transpilers have some other optional parameters:
 
 * A parameter of type `ILGenerator` that will be set to the current IL code generator
 * A parameter of type `MethodBase` that will be set to the current original method being patched
