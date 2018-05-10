@@ -32,7 +32,7 @@ To indicate that a class contains patch methods it needs to be annotated with at
 	Defines the property to be patched by name
 
 * **[HarmonyPatch(Type[])]**
-	Defines the attributes of the method to be patched (only necessary if multiple methods with the same name exist)
+	Defines the parameters of the method to be patched (only necessary if multiple methods with the same name exist)
 
 Additionally to repeating the basic annotations, the following shortcut can be used:
 
