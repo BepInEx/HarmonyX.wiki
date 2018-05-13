@@ -82,6 +82,6 @@ To patch constructors, do not use the method name ".ctor". Instead, omit the met
 
 ### Generic Methods
 
-To patch methods with generic signatures, you need to patch specific versions of the method. It is impossible to patch a method in a generic way. Example: AddItem(**T** item) cannot be patched directly but you can define one patch for i.e. AddItem(**string** item) and one for AddItem(**int** item). Pro tip: to patch a large number of variations, create your patches dynamically.
+To patch methods with generic signatures, you need to patch specific versions of the method. It is not possible to patch an open generic method. Example: AddItem(**T** item) cannot be patched directly but you can define one patch for i.e. AddItem(**string** item) and one for AddItem(**int** item). Pro tip: to patch a large number of variations, create your patches dynamically.
 
 Next: [[Execution flow | Execution-Flow]]
