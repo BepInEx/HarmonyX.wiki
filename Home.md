@@ -1,4 +1,5 @@
-![Harmony](https://s24.postimg.org/58bl1rz39/logo.png)  
+<img src="https://raw.githubusercontent.com/pardeike/Harmony/master/HarmonyLogo.png" alt="Harmony" width="128" />
+
 A library for patching, replacing and decorating .NET methods during runtime.
 ---
 
