@@ -41,12 +41,12 @@ foreach (var method in methods)
 }
 ```
 
-If you want to know if a specific method is already patched, you can call `HarmonyInstance.IsPatched(MethodInfo)`:
+If you want to know if a specific method is already patched, you can call `HarmonyInstance.GetPatchInfo(MethodInfo)`:
 
 ```csharp
 var harmony = HarmonyInstance.Create("com.company.project.product"); 
 var original = typeof(TheClass).GetMethod("TheMethod");
-var info = harmony.IsPatched(original);
+var info = harmony.GetPatchInfo(original);
 if (info == null) return; // not patched
 foreach (var patch in info.Prefixes)
 {
