@@ -23,13 +23,13 @@ Before the patching, Harmony gives you a chance to prepare your state. For this,
 
 ```csharp
 static bool Prepare()
-static bool Prepare(HarmonyInstance instance)
+static bool Prepare(MethodBase original)
 // or
 [HarmonyPrepare]
 static bool MyInitializer(...)
 ```
 	
-That method, if it exists, is expected to return a boolean that controls if patching will happen. You can optionally receive the harmony instance if you want to run other Harmony methods inside your code.
+That method, if it exists, is expected to return a boolean that controls if patching will happen. You can optionally receive the original method.
 
 **Prefix** (Optional)
 
@@ -63,6 +63,18 @@ static IEnumerable<CodeInstruction> MyTranspiler(IEnumerable<CodeInstruction> in
 ```
 
 This method defines the transpiler that modifies the code of the original method. Use this in the advanced case where you want to modify the original methods IL codes. It follows the guidelines defined in [[Patching|Patching]].
+
+**Cleanup** (Optional)
+
+After patching, Harmony can call this cleanup method. It searches for a method called
+
+```csharp
+static bool Cleanup()
+static bool Cleanup(MethodBase original)
+// or
+[HarmonyCleanup]
+static bool MyInitializer(...)
+```
 
 ### Patch parameters
 
