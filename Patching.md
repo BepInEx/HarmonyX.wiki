@@ -4,7 +4,13 @@ Inside the class Harmony searches for methods with the specific names `TargetMet
 
 **TargetMethod** (Optional)
 
-Most of the times, you will use a combination of `HarmonyPatch()` annotations on the class to define the method you want to patch. Sometimes though, it is necessary to calculate the method with code. For this, Harmony searches for a method called
+Most of the times, you will use a combination of `HarmonyPatch()` annotations on the class to define the method you want to patch. Sometimes it is necessary to calculate the method with code. You can use `TargetMethod` for this.
+
+It might be useful when:
+- The target method is overloaded and the method has reference parameters (ref, out). You can also use `ParameterByRefAttribute` to mark parameters as being ref/out
+- Switching between overloaded methods conditionally at runtime
+- All other situation which needs target method signature to be built at runtime
+C# allows only constant expression for annotations, but the required method information will not be a constant expression in such cases.
 
 ```csharp
 static MethodBase TargetMethod()
