@@ -1,9 +1,9 @@
-<img src="https://raw.githubusercontent.com/pardeike/Harmony/master/HarmonyLogo.png" alt="Harmony" width="128" />
+<img src="https://github.com/BepInEx/HarmonyX/raw/master/logo.png" alt="HarmonyX"  />
 
 A library for patching, replacing and decorating .NET methods during runtime.
 ---
 
-If you develop in C# and your code is loaded as a module/plugin into a host application, you can use Harmony to alter the functionality of all the available assemblies of that application. Where other patch libraries simply allow you to replace the original method, Harmony goes one step further and gives you:
+If you develop in C# and your code is loaded as a module/plugin into a host application, you can use HarmonyX (later referred to as Harmony) to alter the functionality of all the available assemblies of that application. Where other patch libraries simply allow you to replace the original method, Harmony goes one step further and gives you:
 
 * A way to keep the original method intact
 * Execute your code before and/or after the original method
