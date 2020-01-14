@@ -61,8 +61,8 @@ namespace HarmonyTest
         {
             Console.WriteLine($"Random roll: {Original.RollDice()}"); // Prints: "Random roll: <some number between 1 and 6>"
 
-            var harmony = new Harmony("io.bepis.harmonyx.example1");
-            harmony.PatchAll(typeof(Main));
+            // Actual patching is just a one-liner!
+            Harmony.CreateAndPatchAll(typeof(Main));
 
             Console.WriteLine($"Random roll: {Original.RollDice()}"); // Will always print "Random roll: 4"
         }
