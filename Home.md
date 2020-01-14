@@ -79,6 +79,6 @@ namespace HarmonyTest
 }
 ```
 
-For more details, please refer to the following sections:
+To start learning how to use Harmony, refer to the next section:
 
 Next: [[Bootstrapping | Bootstrapping]]
