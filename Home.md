@@ -1,6 +1,8 @@
-<img src="https://github.com/BepInEx/HarmonyX/raw/master/logo.png" alt="HarmonyX"  />
+<p align="center">
+    <img src="https://github.com/BepInEx/HarmonyX/raw/master/logo.png" alt="HarmonyX"  />
+</p>
 
-A library for patching, replacing and decorating .NET methods during runtime.
+A library for patching, replacing and decorating .NET methods during runtime powered by MonoMod.
 ---
 
 If you develop in C# and your code is loaded as a module/plugin into a host application, you can use HarmonyX (later referred to as Harmony) to alter the functionality of all the available assemblies of that application. Where other patch libraries simply allow you to replace the original method, Harmony goes one step further and gives you:
@@ -10,52 +12,72 @@ If you develop in C# and your code is loaded as a module/plugin into a host appl
 * Modify the original with IL code processors
 * Multiple Harmony patches co-exist and don't conflict with each other
 
+HarmonyX builds on top the original [Harmony](https://github.com/pardeike/Harmony) library, extending and streamlining its features. Most importantly, you get
+
+* Streamlined exception messages
+* Better logging
+* New Harmony 2 features while keeping compatibility with Harmony 1
+
+At the same time, HarmonyX is based on [MonoMod](https://github.com/MonoMod/MonoMod), a robust tool for patching .NET assemblies. With it, you get additional additional features such as
+
+* A way to patch methods marked with `extern`
+* Ability to use HarmonyX in environments where dynamic code generation is not supported (e.g. Unity's .NET Standard 2.0 API)
+* Interop with MonoMod patches
+
 ### Prerequisites
 
-Harmony is designed to work with a minimum requirement of .NET 2.0 and is compatible with Mono which makes it a great way to develop extensions for [Unity](https://unity3d.com) games. It has no other dependencies and will most likely work in other environments too. Harmony was tested on PC, Mac and Linux and support 32- and 64-bit. For a typical Unity target, simply set your project to .Net 3.5 or Mono 2.x and include the Harmony dll.
+HarmonyX works on any games that support running code in .NET. Currently HarmonyX is built against the following targets:
 
-Support for .NET Core in all its versions is upcoming and currently being tested. Stay tuned!
+* .NET Framework 3.5
+* .NET Framework 4.0
+* .NET Standard 2.1
 
-Add the Harmony dll to your project and merge it into your final dll with a tool like ILMerge. Alternatively, let your IDE copy the dll to your assembly folder and make sure it is loaded early (for that, the dll is already conveniently named 0Harmony.dll).
+HarmonyX has been tested mainly on Unity games and has been confirmed to work on all Unity versions (even ones with dynamic code generation disabled).  
+HarmonyX supports patching on all architectures that MonoMod supports. At the time of the writing, that is x86, x64, ARM, ARM64.
 
 ### Quick example
 
-_The following is a specific example. Harmony works with any kind of application and code._
-
-Here is a very short example on how to patch the method `WindowStack.Add(Window)` in a mod for the game [RimWorld](https://rimworldgame.com) so that it logs the window object to the games debug window:
+This is a quick example of the most basic patch, where `Original.RollDice()` is patched to simulate the behaviour of the [well-known random number generator](https://xkcd.com/221/).
 
 ```csharp
 using System;
-using Verse;
-using Harmony;
+using HarmonyLib;
 using System.Reflection;
 
 namespace HarmonyTest
 {
-	[StaticConstructorOnStartup]
-	class Main
-	{
-		static Main()
-		{
-			var harmony = HarmonyInstance.Create("com.github.harmony.rimworld.mod.example");
-			harmony.PatchAll(Assembly.GetExecutingAssembly());
-		}
-	}
+    class Original
+    {
+        public static int RollDice()
+        {
+            var random = new Random();
+            return random.Next(1, 7); // Roll dice from 1 to 6
+        }
+    }
 
-	[HarmonyPatch(typeof(WindowStack))]
-	[HarmonyPatch("Add")]
-	[HarmonyPatch(new Type[] { typeof(Window) })]
-	class Patch
-	{
-		static void Prefix(Window window)
-		{
-			Log.Warning("Window: " + window);
-		}
-	}
+    class Main
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine($"Random roll: {Original.RollDice()}"); // Prints: "Random roll: <some number between 1 and 6>"
+
+            var harmony = new Harmony("io.bepis.harmonyx.example1");
+            harmony.PatchAll(typeof(Main));
+
+            Console.WriteLine($"Random roll: {Original.RollDice()}"); // Will always print "Random roll: 4"
+        }
+
+        [HarmonyPatch(typeof(Original), "RollDice")] // Specify target method with HarmonyPatch attribute
+        [HarmonyPrefix]                              // There are different patch types. Prefix code runs before original code
+        static bool RollRealDice(ref int __result)
+        {
+            // https://xkcd.com/221/
+            __result = 4; // The special __result variable allows you to read or change the return value
+            return false; // Returning false in prefix patches skips running the original code
+        }
+    }
 }
 ```
-
-The important parts that are not RimWorld specific are the two lines inside the Main() method and the Patch class. The Prefix is always execute before Window.Add() everywhere that method is called and logs the window instance to the RimWorld debug window.
 
 For more details, please refer to the following sections:
 
