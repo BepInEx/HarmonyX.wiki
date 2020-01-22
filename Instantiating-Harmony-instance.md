@@ -1,5 +1,3 @@
-# Instantiating Harmony instance
-
 Patching always starts by initializing a *Harmony instance* -- a named instance that exposes patching and unpatching functionality of Harmony. Each instance has a unique ID to identify it, allow unpatching and enable patch ordering via `HarmonyBefore` and `HarmonyAfter` attributes.
 
 Creating a Harmony instance is simple:
