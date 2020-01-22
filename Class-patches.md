@@ -113,7 +113,7 @@ static (void|bool) MyPrefix([...])
 
 This method defines the code that is executed before the original method. Prefixes can optionally return a boolean: if prefix returns `true`, the original method code is executed; if prefix returns `false`, the original method code is skipped.
 
-**Difference between Harmony and HarmonyX:** HarmonyX will run all prefixes even if one of them returns `false`. Refer to [differences from Harmony](TODO) for more info.
+**Difference between Harmony and HarmonyX:** HarmonyX will run all prefixes even if one of them returns `false`. Refer to [[ differences from Harmony | Diff-Harmony-X ]] for more info.
 
 Prefixes can accept various parameters. Refer to [Patch parameters](TODO) for a list of all supported patch parameters.
 
