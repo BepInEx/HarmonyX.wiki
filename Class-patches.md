@@ -1,5 +1,3 @@
-# Class patches
-
 Class patches work by applying `HarmonyPatch` attribute to a class.
 
 ## Basic example
