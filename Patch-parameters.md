@@ -1,5 +1,3 @@
-# Patch parameters
-
 Prefix, postfix and finalizers allow you to access various special parameters to modify the behaviour of the patch.
 
 This table contains description of all parameters that are allowed in prefixes, postfixes and finalizers. Note that
