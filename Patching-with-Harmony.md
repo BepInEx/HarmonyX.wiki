@@ -6,7 +6,7 @@ You can apply patches multiple times with different methods.
 ## Attribute-based for assemblies
 
 This is the original Harmony way to patch methods.
-For that, simply call `Harmony.PatchAll` and pass an assembly that contains [classes annotated with `HarmonyPatch`](TODO):  
+For that, simply call `Harmony.PatchAll` and pass an assembly that contains [[classes annotated with `HarmonyPatch` | TODO ]]:  
 
 ```csharp
 harmony.PatchAll(Assembly.GetExecutingAssembly());
