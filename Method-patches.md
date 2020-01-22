@@ -1,5 +1,3 @@
-# Method patches
-
 Method patches work by applying `HarmonyPatch` attribute to specific methods.
 
 ## Basic example
