@@ -190,4 +190,4 @@ T OriginalMethod(...)
 
 Reverse patches allow you to copy any target method into the annotated one. This allows you to call private methods or unpatched methods without the penalty of reflection.
 
-Reverse patchers are an advanced topic. Refer to [[ Reverse patcher guide | Reverse-patch ]] for more info.
+Reverse patchers are an advanced topic. Refer to [[ Reverse patcher guide | Reverse-patches ]] for more info.
