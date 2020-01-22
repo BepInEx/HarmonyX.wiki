@@ -1,6 +1,3 @@
-# Patching with Harmony
-
-
 Once you have a Harmony instance, you can start patching! Harmony provides three ways to patch: *attribute-based targeting a type*, *attribute-based targeting an assembly* and *manual*.
 
 You can apply patches multiple times with different methods.
