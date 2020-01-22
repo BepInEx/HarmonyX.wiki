@@ -15,7 +15,7 @@ This table contains description of all parameters that are allowed in prefixes, 
 | `__result` | Return type of the original method | If method returns a value, this will contain the return value of the method. Changing it will change the return value of the method. |
 | `__originalMethod` | `MethodBase` | The `MethodBase` of the original method that was patched. Note that invoking it will invoke the Harmony patch too. **Cannot be passed by reference.** |
 | `__exception` | `Exception` or its subtype. | **In finalizers**, this parameter will have an exception that is caught. If set to `null`, the exception will be supressed. If set to a value, an exception will the thrown. |
-| `__<indx>` where `<indx>` is an integer. | Same type as original method's argument at index `<indx>`. | Original method's argument located at index `<indx>`. The index is zero-based, where method's first argument is at index `0`. |
+| `__<idx>` where `<idx>` is an integer. | Same type as original method's argument at index `<idx>`. | Original method's argument located at index `<idx>`. The index is zero-based, where method's first argument is at index `0`. |
 | `<name>` where it is a valid argument name | Same type type as original method's argument with name `<name>`. | Original method's argument with the name `<name>`. |
 | `___<name>` where `<name>` is the name of a field inside the declaring class. | Same type as the field `<name>` in declaring class of the original method. | This will contain a value of any field with name `<name>` that is declared in the type where the original method resides. You can access and modify field values this way. |
 
