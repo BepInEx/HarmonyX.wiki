@@ -71,9 +71,9 @@ static (void|bool) MyPrefix([...])
 
 This method defines the code that is executed before the original method. Prefixes can optionally return a boolean: if prefix returns `true`, the original method code is executed; if prefix returns `false`, the original method code is skipped.
 
-**Difference between Harmony and HarmonyX:** HarmonyX will run all prefixes even if one of them returns `false`. Refer to [differences from Harmony](TODO) for more info.
+**Difference between Harmony and HarmonyX:** HarmonyX will run all prefixes even if one of them returns `false`. Refer to [[ differences from Harmony | Diff-Harmony-X ]] for more info.
 
-Prefixes can accept various parameters. Refer to [Patch parameters](TODO) for a list of all supported patch parameters.
+Prefixes can accept various parameters. Refer to [[ Patch parameters | Patch-parameters ]] for a list of all supported patch parameters.
 
 
 ### `Postfix`
@@ -92,7 +92,7 @@ This method defines the code that is executed after the original method. All pos
 There are two types of postfixes: *normal* and *passthrough*. *Normal* postfixes have return type `void` and behave like prefixes.  
 *Passthrough* postfixes have a return value and an optional `return` argument the types of which are the same target method return value. Passthrough postfixes receive the return value of the original method and must return either the same value or a modified one.
 
-Postfixes can accept various parameters. Refer to [Patch parameters](TODO) for a list of all supported patch parameters.
+Postfixes can accept various parameters. Refer to [[ Patch parameters | Patch-parameters ]] for a list of all supported patch parameters.
 
 ### `Finalizer`
 
@@ -109,9 +109,9 @@ static Exception MyFinalizer([...])
 Finalizers allow you to catch, throw and suppress exceptions in a method.
 Finalizers run **before postfixes and only if original method wasn't skipped**. Finalizers also run immediately if an exception occurs inside the original method.
 
-Finalizers can accept various parameters. Refer to [Patch parameters](TODO) for a list of all supported patch parameters.  
+Finalizers can accept various parameters. Refer to [[ Patch parameters | Patch-parameters ]] for a list of all supported patch parameters.  
 
-Finalizers are an advanced topic. Refer to [Finalizers guide](TODO) for more info.
+Finalizers are an advanced topic. Refer to [[ Finalizers guide | Finalizers ]] for more info.
 
 
 ### `Transpiler`
@@ -125,4 +125,4 @@ This method defines the transpiler that modifies the code of the original method
 
 This method must always have at least one parameter of type `IEnumerable<CodeInstruction>` that will receive a list of IL instructions of the original methods. The transpiler must return a new `IEnumerable<CodeInstruction>` that will be used as the modified code of the original method.
 
-Transpilers are an advanced topic. Refer to [Transpilers guide](TODO) for more info.
+Transpilers are an advanced topic. Refer to [[ Transpilers guide | Transpilers ]] for more info.
