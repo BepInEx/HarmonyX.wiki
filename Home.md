@@ -30,7 +30,7 @@ HarmonyX works on any games that support running code in .NET. Currently Harmony
 
 * .NET Framework 3.5
 * .NET Framework 4.0
-* .NET Standard 2.1
+* .NET Standard 2.0
 
 HarmonyX has been tested mainly on Unity games and has been confirmed to work on all Unity versions (even ones with dynamic code generation disabled).  
 HarmonyX supports patching on all architectures that MonoMod supports. At the time of the writing, that is x86, x64, ARM, ARM64.
