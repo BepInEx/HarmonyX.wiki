@@ -70,7 +70,32 @@ extern AsyncResult AsyncLoad();
 ```
 
 At the time of writing, Harmony 2 supports only transpiling `extern` methods without ability to call back the original code.  
-**HarmonyX** extends this and allows you to **apply prefixes, postfixes, transpilers and finalizers** to any method marked with `extern` as if it was a normal managed method. The syntax for patching an extern is the same as patching a normal managed method: specify the target with `HarmonyPatch` attribute and the patch type. For an example, check out [the unit tests](https://github.com/BepInEx/HarmonyX/blob/master/HarmonyTests/Patching/NativePatching.cs).
+**HarmonyX** extends this and allows you to **apply prefixes, postfixes, transpilers and finalizers** to any method marked with `extern` as if it was a normal managed method. The syntax for patching an extern is the same as patching a normal managed method: specify the target with `HarmonyPatch` attribute and the patch type. 
+A simple example:
+
+```csharp
+class MyNativeClass
+{
+    // A simple internal call
+    // Can also be DllImport for a proper extern call
+    [MethodImpl(MethodImplOptions.InternalCall)]
+    extern SomeSpecialType MyICall();
+}
+
+// Prefixes work
+[HarmonyPatch(typeof(MyNativeClass), "MyICall")]
+[HarmonyPrefix]
+static void Prefix();
+
+// Transpilers also work
+// Note: because externs have no body, `instrs` will get body of a
+// special wrapper code that calls the original native method
+[HarmonyPatch(typeof(MyNativeClass), "MyICall")]
+[HarmonyTranspiler]
+static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instrs);
+```
+
+For a full example, check out [the unit tests](https://github.com/BepInEx/HarmonyX/blob/master/HarmonyTests/Patching/NativePatching.cs).
 
 ### Inlining of `extern`s
 
