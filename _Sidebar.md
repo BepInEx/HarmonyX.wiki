@@ -14,6 +14,7 @@
     3.5. [[ Patch parameters | Patch-parameters ]]  
 3. **[[Target method annotations | Target-Method-Annotations]]**  
 4. **[[Execution flow | Execution-Flow]]**  
+    4.1. [[ What methods can be patched? | Valid-patch-targets ]]
 5. **[[Priority annotations | Prioritiy-annotations]]**  
 6. **[[Utilities | Utilities]]**
 7. **[[ Difference between Harmony and HarmonyX | Diff-Harmony-X ]]**
