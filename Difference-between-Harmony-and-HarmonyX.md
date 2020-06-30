@@ -134,3 +134,12 @@ One of the major issues we've had with Harmony when developing plugins is loggin
 This change is breaking in a way that while `FileLog` and `Harmony.DEBUG` do exist, they do nothing reasonable in code. So, if logging is needed, you have to set it up the new way.
 
 Alternatively, if you're using BepInEx, instead of setting up logging yourself, use the config options provided. BepInEx already integrates Harmony logging into itself thanks to the new system.
+
+## Missing features from Harmony
+
+### Description
+
+At this moment, the following API is not yet ported over from Harmony
+
+* Reverse patchers
+* `HarmonyDelegate` and virtual delegates 
