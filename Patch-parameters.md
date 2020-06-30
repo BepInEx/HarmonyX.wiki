@@ -14,6 +14,7 @@ This table contains description of all parameters that are allowed in prefixes, 
 | `__instance` | Type that declares the target method or `object`. | If method is an instance (i.e. not static), the parameter will have the instance of the class on which the original method is declared. If a method is static, will always be `null`. |
 | `__result` | Return type of the original method | If method returns a value, this will contain the return value of the method. Changing it will change the return value of the method. |
 | `__originalMethod` | `MethodBase` | The `MethodBase` of the original method that was patched. Note that invoking it will invoke the Harmony patch too. **Cannot be passed by reference.** |
+| `__runOriginal` | `bool` | Behaves the same as return value of the prefix. If set to `false`, original method code is not run. Use this in prefix to determine if a patch before yours wishes to skip running the original method. |
 | `__exception` | `Exception` or its subtype. | **In finalizers**, this parameter will have an exception that is caught. If set to `null`, the exception will be supressed. If set to a value, an exception will the thrown. |
 | `__<idx>` where `<idx>` is an integer. | Same type as original method's argument at index `<idx>`. | Original method's argument located at index `<idx>`. The index is zero-based, where method's first argument is at index `0`. |
 | `<name>` where it is a valid argument name | Same type type as original method's argument with name `<name>`. | Original method's argument with the name `<name>`. |
