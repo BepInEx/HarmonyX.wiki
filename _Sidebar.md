@@ -17,4 +17,4 @@
     4.1. [[ What methods can be patched? | Valid-patch-targets ]]
 5. **[[Priority annotations | Prioritiy-annotations]]**  
 6. **[[Utilities | Utilities]]**
-7. **[[ Difference between Harmony and HarmonyX | Diff-Harmony-X ]]**
+7. **[[ Difference between Harmony and HarmonyX | Difference-between-Harmony-and-HarmonyX ]]**
