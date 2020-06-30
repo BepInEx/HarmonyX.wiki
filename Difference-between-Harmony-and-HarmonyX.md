@@ -99,3 +99,38 @@ On **HarmonyX**, applying the patch works and calling `Original` will print `Pat
 With the help of MonoMod.RuntimeDetours it's possible to easily patch native methods as well. While Harmony does support patching native methods, it does only so via an empty transpiler while exposing a way to easily call the original method. Considering this lacking support and importance of patching native methods -- especially Mono internal calls when working with BepInEx -- we decided to properly implement full support for native method patching.
 
 The only noticeable breaking change is that transpiler won't provide an empty instruction list. Instead, the HarmonyX provides a special wrapper method that the transpiler can run on.
+
+## Overhauled logging system
+
+### Description
+
+HarmonyX provides an event-based logging system which separates messages into channels.
+
+### Example
+
+To log to a file in **Harmony**, you'd have to do
+
+```csharp
+Harmony.DEBUG = true;
+FileLog.logPath = "<path to the log file>";
+```
+This will generate logs only for patching process.
+
+To log to a file in **HarmonyX**, you do
+
+```csharp
+// Specify which log messages you want to listen to
+Logger.ChannelFilter = LogChannel.Info | LogChannel.Warn;
+// Enable logging to file
+HarmonyFileLog.Enabled = true;
+// Optional: specify path to the log file to generate
+HarmonyFileLog.FileWriterPath = "<path here>";
+```
+
+### Rationale
+
+One of the major issues we've had with Harmony when developing plugins is logging. Sometimes it's important for us to know which patches are being applied to a method without getting a massive dump of generated IL. Other times we need to debug an issue where a call to `AccessTools` returns `null` because a member got removed after a game update. Most importantly, however, is our need to be able to redirect logs to arbitrary locations -- not just a static file.
+
+This change is breaking in a way that while `FileLog` and `Harmony.DEBUG` do exist, they do nothing reasonable in code. So, if logging is needed, you have to set it up the new way.
+
+Alternatively, if you're using BepInEx, instead of setting up logging yourself, use the config options provided. BepInEx already integrates Harmony logging into itself thanks to the new system.
