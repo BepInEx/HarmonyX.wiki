@@ -16,7 +16,7 @@ HarmonyX builds on top the original [Harmony](https://github.com/pardeike/Harmon
 
 * Streamlined exception messages
 * Better logging
-* New Harmony 2 features while keeping compatibility with Harmony 1
+* New Harmony 2 features while keeping compatibility with Harmony 1 (reverse patching to be added at a later date)
 
 At the same time, HarmonyX is based on [MonoMod](https://github.com/MonoMod/MonoMod), a robust tool for patching .NET assemblies. With it, you get additional additional features such as
 
