@@ -3,6 +3,10 @@
 </p>
 
 A library for patching, replacing and decorating .NET methods during runtime powered by MonoMod.
+
+**NOTE**: The documentation here is still incomplete. Refer to the [Harmony 2 documentation](https://harmony.pardeike.net/articles/intro.html) for more detail, however keep in mind that some features may not have been ported to HarmonyX.
+
+
 ---
 
 If you develop in C# and your code is loaded as a module/plugin into a host application, you can use HarmonyX (later referred to as Harmony) to alter the functionality of all the available assemblies of that application. Where other patch libraries simply allow you to replace the original method, Harmony goes one step further and gives you:
