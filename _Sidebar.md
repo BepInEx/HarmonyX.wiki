@@ -10,8 +10,7 @@
     3.1. [[ Prefix and postfix | Basic-Patches ]]  
     3.2. [[ Transpilers | Transpilers ]]  
     3.3. [[ Finalizers | Finalizers ]]  
-    3.4. [[ Reverse patches | Reverse-patches ]]  
-    3.5. [[ Patch parameters | Patch-parameters ]]  
+    3.4. [[ Patch parameters | Patch-parameters ]]  
 3. **[[Target method annotations | Target-Method-Annotations]]**  
 4. **[[Execution flow | Execution-Flow]]**  
     4.1. [[ What methods can be patched? | Valid-patch-targets ]]
