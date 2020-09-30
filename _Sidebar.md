@@ -8,5 +8,5 @@
 2. **[[ Extending HarmonyX | Extending-HarmonyX ]]**  
     2.1. [[ Custom patcher backends | Custom-MethodPatcher ]]  
 3. **Misc**  
-    3.4. [[ Patch parameters | Patch-parameters ]]  
+    3.1. [[ Patch parameters | Patch-parameters ]]  
 4. **[[ Implementation differences from Harmony | Difference-between-Harmony-and-HarmonyX ]]**
