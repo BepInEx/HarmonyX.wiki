@@ -16,7 +16,7 @@ harmony.PatchAll(typeof(Patches));
 This will search a type for all methods annotated with `HarmonyPatch` and other Harmony annotations and will apply patches to the targeted methods accordingly.
 This method is recommended for small patches or in cases where you need to selectively apply a large number of patches.
 
-## Helper methods
+## Creating an instance and patching methods
 
 Most of the cases you'll want to simply create an instance, call `PatchAll` and be done with patching. For that, HarmonyX provides helper methods to both create an instance and apply a patch:
 
@@ -32,3 +32,16 @@ Note that you don't have to specify an ID: if you specify none, HarmonyX generat
 > On the other hand, our experience with BepInEx showed that relying on patch ordering is unreliable at best and at worst inducing almost undebuggable errors.
 
 Helper methods all return the created harmony instance so you can further apply additional patches.
+
+## Unpatching all methods of an instance
+
+In many cases you may want to unpatch all methods you patch with your Harmony instance. However, using `Unpatch` to unpatch methods one-by-one is slow and `UnpatchAll` has an often-forgotten default behaviour of **unpatching EVERYTHING**. We found over time that many developers forget to specify the ID of the instance to `UnpatchAll` and instead end up unpatching all instances.
+
+To unpatch *just the current instance*, you can use `UnpatchSelf`:
+
+```cs
+// equivalent to instance.UnpatchAll(instance.Id);
+instance.UnpatchSelf();
+```
+
+This method eliminates all possible mistakes of accidentally (and understandably) forgetting the parameter.
