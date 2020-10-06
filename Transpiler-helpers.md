@@ -70,14 +70,20 @@ IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instruction
 
 This matcher takes the instructions are returns the instructions back unmodified.
 
-### Finding patterns
+### Moving inside the instructions
 
-To find a pattern, you can use manly two types of methods:
+The core feature of CodeMatcher is the ability to flexibly move inside the method body. You can think of CodeMatcher as a Notepad: you have a cursor which you can move within the method body. You can either move the cursor by a set amount (e.g. move to the start/end or several instructions) or you can use the search feature to move the cursor to some specific place.
 
-* `SearchForward` and `SearchBack` -- match against a predicate (`Func<CodeInstruction, bool>`)
-* `MatchForward` and `MatchBack` -- match against a `CodeMatch` instance
+To move within the instructions, you can use the following methods:
 
-The first two simply check each a code instruction for a predicate and stop matching once the predicate returns `true`. On the other hand, the latter two are of more interest and thus shall be discussed in more detail.
+* `SearchForward` and `SearchBack` -- match against a predicate (`Func<CodeInstruction, bool>`) and move to the first match from the current position
+* `MatchForward` and `MatchBack` -- match against a `CodeMatch` instance and move to the first match from the current position
+* `Start`, `End` and `Advance` -- move to start, end or by some number of instructions relative to current position
+
+`*Forward` will find a match from the start of the method, while `*Back` will match from the end of the method.
+`SearchForward` and `SearchBack` simply check each a code instruction for a predicate and stop matching once the predicate returns `true`. On the other hand, `MatchForward` and `MatchBack` are of more interest and thus shall be discussed in more detail.
+
+#### Instruction matching
 
 `Match*` methods take an array of `CodeMatch` instances that represent full or partial matches of an IL instruction. You can think of `CodeMatch` as a glob pattern for an instruction. With `CodeMatch`, you can match an instruction as follows:
 
@@ -97,8 +103,7 @@ new CodeMatcher(instructions)
     .MatchForward(false, // false = move at the start of the match, true = move at the end of the match
         new CodeMatch(OpCode.Ldstr),
         new CodeMatch(OpCode.Call, AccessTools.Method(typeof(Foo), "Foo")),
-        new CodeMatch(OpCode.Ret),
-  )
+        new CodeMatch(OpCode.Ret))
 ```
 
 will match the following code:
@@ -116,8 +121,7 @@ new CodeMatcher(instructions)
     .MatchForward(false, // false = move at the start of the match, true = move at the end of the match
         new CodeMatch(OpCodes.Stfld),
         new CodeMatch(OpCodes.Ldarg_0),
-        new CodeMatch(i => i.opcode == OpCodes.Ldfld && ((FieldInfo)i.operand).Name == "test"),
-  )
+        new CodeMatch(i => i.opcode == OpCodes.Ldfld && ((FieldInfo)i.operand).Name == "test"))
 ```
 
 will match
@@ -126,4 +130,98 @@ will match
 stfld ?  ;any field
 ldarg.0
 ldfld ?.test ;any field the name of which is `test`
+```
+
+### Manipulating instructions
+
+Once you moved the "cursor" to a place you want to edit, you can use CodeMatcher to manipulate the matched instructions. Some of the common manipulation methods are:
+
+* `SetInstruction` and `SetInstructionAndAdvance` -- replaces an instruction with the new one and optionally moves the cursor to the next instruction, **this removes any labels and exception blocks attached**
+* `Set` and `SetAndAdvance` -- replaces the opcode and the operand of the current instruction while keeping original labels and exception blocks
+  * `SetOpcodeAndAdvance` and `SetOperandAndAdvance` are similar to `SetAndAdvance` except they update just a single method
+* `Insert` and `InsertAndAdvance` -- inserts one or more instructions at the current cursor position and optionally advances the cursor
+* `RemoveInstruction` and `RemoveInstructions` -- removes instructions, **including their labels and branches**
+
+Examples:
+
+**Example 1**
+
+```cs
+new CodeMatcher(instructions)
+    .MatchForward(false, // false = move at the start of the match, true = move at the end of the match
+        new CodeMatch(OpCode.Ldstr),
+        new CodeMatch(OpCode.Call, AccessTools.Method(typeof(Foo), "Foo")),
+        new CodeMatch(OpCode.Ret))
+    .SetOperandAndAdvance("Woo!")
+```
+
+will match
+
+```asm
+ldstr ?  ;any string
+call Foo.Foo
+ret
+```
+
+and replace the operand of `ldstr` to `"Woo!"`. The final IL will thus be 
+```asm
+ldstr "Woo!"
+call Foo.Foo
+ret
+```
+
+**Example 2**
+
+```cs
+new CodeMatcher(instructions)
+    .MatchForward(false, // false = move at the start of the match, true = move at the end of the match
+        new CodeMatch(OpCodes.Stfld),
+        new CodeMatch(OpCodes.Ldarg_0),
+        new CodeMatch(i => i.opcode == OpCodes.Ldfld && ((FieldInfo)i.operand).Name == "test"))
+    .Advance(2) // Move cursor to before ldfld
+    .InsertAndAdvance(
+        new CodeInstruction(OpCodes.Dup),
+        new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Foo), "Foo"))
+    )
+```
+
+will match 
+
+```asm
+stfld ?  ;any field
+ldarg.0
+ldfld ?.test ;any field the name of which is `test`
+```
+
+and manipulate it as follows:
+
+```asm
+stfld ?  ;any field
+ldarg.0
+dup
+call Foo.Foo(object)
+ldfld ?.test ;any field the name of which is `test`
+```
+
+## Handling multiple matches
+
+Finally, in many cases you want to repeat the instruction match as much as possible. In that case you can use `Repeat` to run the previous `Match*` matcher multiple times and run an action.
+
+Full example:
+
+```cs
+new CodeMatcher(instructions)
+    .MatchForward(false, // false = move at the start of the match, true = move at the end of the match
+        new CodeMatch(OpCodes.Stfld),
+        new CodeMatch(OpCodes.Ldarg_0),
+        new CodeMatch(i => i.opcode == OpCodes.Ldfld && ((FieldInfo)i.operand).Name == "test"))
+    .Repeat( matcher => // Do the following for each match
+                 matcher
+                   .Advance(2) // Move cursor to before ldfld
+                   .InsertAndAdvance(
+                      new CodeInstruction(OpCodes.Dup),
+                      new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Foo), "Foo"))
+                   )
+    )
+    .InstructionEnumerable(); // Finally, return the manipulated method instructions
 ```
