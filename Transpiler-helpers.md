@@ -47,3 +47,10 @@ IEnumerable<CodeInstruction> Prefix(IEnumerable<CodeInstruction> instructions)
   }
 }
 ```
+
+## CodeMatcher
+
+Originally Harmony contained `CodeMatcher` class that was [removed from Harmony 2](https://github.com/pardeike/Harmony/commit/25fede0e5e489c328deb13bfb0c73bc12e009981) due to its API not being ready. We decided to add it back and fix the few things to suit our needs better. 
+
+[CodeMatcher](https://github.com/BepInEx/HarmonyX/blob/master/Harmony/Tools/CodeMatcher.cs) allows to write transpilers as a steam of predicates and filters. If you ever used [Unix `sed`](https://www.gnu.org/software/sed/manual/sed.html), you can think of CodeMatcher as a stream editor for IL instructions -- except CodeMatcher supports moving into multiple directions in the IL stream. If you ever used MonoMod, you will find that CodeMatcher is remarkably similar to [`ILCursor`](https://github.com/MonoMod/MonoMod/blob/master/MonoMod.Utils/Cil/ILCursor.cs).
+
