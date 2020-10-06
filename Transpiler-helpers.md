@@ -1,0 +1,49 @@
+In addition to common Harmony transpiler helpers like [`CodeInstructionExtensions`](https://harmony.pardeike.net/api/HarmonyLib.CodeInstructionExtensions.html) and [`Transpilers`](https://harmony.pardeike.net/api/HarmonyLib.Transpilers.html), HarmonyX provides some additional helpers to make writing transpilers easier.
+
+This guide assumes you are already familiar with the basics of writing Harmony transpilers and IL manipulation in general. If not, check out the following resources:
+
+* [Transpilers - Harmony Documentation](https://harmony.pardeike.net/articles/patching-transpiler.html)
+* [CodeInstruction - Harmony Documentation](https://harmony.pardeike.net/articles/patching-transpiler-codes.html)
+* [Working with IL - R2Wiki](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
+
+## Additional transpilers
+
+### `EmitDelegate`
+
+In some cases transpilers are used to insert some complicated logic in the middle of the original method. Especially additional control logic -- conditionals and loops -- are difficult to write out with pure transpilers. In these cases you'd usually make a helper method that contains the desired code and then inject a `call` to your method in the correct position. This can be quite annoying to do for multiple methods.
+
+Borrowing from MonoMod, HarmonyX introduces a helper method [`Transpilers.EmitDelegate`](https://github.com/BepInEx/HarmonyX/blob/master/Harmony/Public/Transpilers.cs#L18-L23) that emits a `call` to an arbitrary delegate.
+
+Example:
+
+```cs
+static void SomeOtherMethod();
+static void Original()
+{
+  // ldc.i4.1
+  // stdloc.0
+  int foo = 1;
+  // ldloc.0
+  // ldc.i4.s 10
+  // add
+  // stloc.0
+  foo += 10;
+  // ldloc.0
+  // call SomeOtherMethod(int32)
+  SomeOtherMethod(foo);
+}
+
+
+IEnumerable<CodeInstruction> Prefix(IEnumerable<CodeInstruction> instructions)
+{
+  foreach(CodeInstruction instruction in instructions)
+  {
+    // Match against call SomeOtherMethod(int32)
+    // At that point the value of `foo` is on the stack, in which case our delegate will consume it
+    // This is why our delegate returns the new value that's pushed onto the stack
+    if (instruction.opcode == OpCodes.Call)
+       yield return Transpilers.EmitDelegate<Func<int, int>>(foo => foo + 5); // Emit a `call Delegate`
+    yield return instruction;
+  }
+}
+```
