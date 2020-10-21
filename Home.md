@@ -34,7 +34,7 @@ HarmonyX builds on top the original [Harmony](https://github.com/pardeike/Harmon
 * Easy extendibility to support patching special methods (like IL2CPP methods)
 * Reduce overall complexity and code duplication by using helpers from MonoMod instead of reimplementing them
 
-At the same time, HarmonyX is based on [MonoMod](https://github.com/MonoMod/MonoMod), a robust tool for patching .NET assemblies. With it, you get additional additional features such as
+At the same time, HarmonyX is based on [MonoMod](https://github.com/MonoMod/MonoMod), a robust tool for patching .NET assemblies. With it, you get additional features such as
 
 * Ability to target methods marked with `extern`
 * Ability to use HarmonyX in environments where dynamic code generation is not supported (e.g. Unity's .NET Standard 2.0 API)
