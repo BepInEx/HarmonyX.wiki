@@ -1,7 +1,7 @@
 #### Contents
 
 1. **[[Basic usage | Basic-usage]]**  
-2. **[[HarmonyX extensions | HarmonyX-extensions]]**  
+2. **HarmonyX extensions**  
     1.1. [[ Patching and unpatching | Patching-with-Harmony ]]  
     1.2. [[ Prefixes are flowthrough | Prefix-changes ]]  
     1.3. [[ Targeting multiple methods with one patch | Multitargeted-patches]]  
