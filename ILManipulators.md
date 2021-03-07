@@ -1,7 +1,10 @@
-In addition to the normal Harmony transpiler, HarmonyX provides the additional `ILManipulator` patch type, which enables the use of common MonoMod helpers such as `ILCursor`. These patches will allow you to receive an (optional) `ILContext` for the method you're patching as well as the (optional) `MethodBase` of the original method. ILManipulators are meant as an alternative to Transpilers, and are fully integrated and compatable with everything else that Harmony provides.
+In addition to the normal Harmony transpiler, HarmonyX provides the additional `ILManipulator` patch type, which enables the use of common MonoMod helpers such as `ILCursor`. These patches will allow you to receive an (optional) `ILContext` for the method you're patching as well as the (optional) `MethodBase` of the original method. 
+
+ILManipulators are meant as an alternative to Transpilers, and are fully integrated and compatible with everything else that Harmony provides.
 
 ## Usage
 ILManipulators can be used in all of the same contexts as Transpilers, with an attribute, with the correct name, or as part of a Reverse Patch.
+
 ILManipulators should always return `void`.
 
 Examples for each usage:
@@ -36,9 +39,11 @@ public class PatchClass
     }
 }
 ```
+
 TODO: Write comprehensive examples unique to HarmonyX
 ## External references
 To see more details about implementation of MonoMod's ILContext and its helpers to manipulate it, please reference:
+
 * [Unit Tests for HarmonyX](https://github.com/BepInEx/HarmonyX/blob/master/HarmonyTests/Patching/Assets/PatchClasses.cs#L1266)
 * [R2wiki Page on Manipulating IL](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
 
