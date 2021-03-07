@@ -32,7 +32,7 @@ public class PatchClass
     [MethodImpl(MethodImplOptions.NoInlining)] // make sure the method is never inlined so the patch as actually called in our code
     public static string ExampleMethodReverse()
     {
-        void Manipulator() { } // can be named anything, and all parameters are optional
+        void Manipulator(ILContext il) { } // can be named anything, and all parameters are optional
 
         Manipulator(); // get rid of compiler warning about unused method
         return default(string); // get rid of compiler error about no value being returned
