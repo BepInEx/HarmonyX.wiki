@@ -2,6 +2,16 @@ In addition to the normal Harmony transpiler, HarmonyX provides the additional `
 
 ILManipulators are meant as an alternative to Transpilers, and are fully integrated and compatible with everything else that Harmony provides.
 
+## Warnings
+ILManipulators run after all other patch types have been applied (this is due to a technical limitation and making sure existing patches work as expected). This can lead to some easy errors when you start with ILManipualtors, and you should keep in mind these conditions when designing your patches.
+
+Because of how prefixes, postfixes, and finalizers are applied to methods, they will be inside the method body by the time your patch runs. This has several repercussions when it comes to what you write:
+
+* All `ret` opcodes in the method will have become `br` opcodes that branch to the beginning of where the postfixes and finalizers run.
+  * This means that you should be careful about adding `ret` opcodes yourself, as that will skip all postfixes and finalizers applied to the method.
+* Since Harmony may have changed the method before your patch recieves it, the IL may not be exactly the same as what ILSpy/dnSpy/dotPeek tell you. 
+  * If you need to see the exact IL Harmony generates, enable the `IL` log channel in your configs.
+
 ## Usage
 ILManipulators can be used in all of the same contexts as Transpilers, with an attribute, with the correct name, or as part of a Reverse Patch.
 
@@ -34,7 +44,7 @@ public class PatchClass
     {
         void Manipulator(ILContext il) { } // can be named anything, and all parameters are optional
 
-        Manipulator(); // get rid of compiler warning about unused method
+        Manipulator(null); // get rid of compiler warning about unused method
         return default(string); // get rid of compiler error about no value being returned
     }
 }
