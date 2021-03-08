@@ -22,7 +22,7 @@ This table contains description of all parameters that are allowed in prefixes, 
 
 ## Transpiler parameters
 
-Transpilers have different set of parameters available for use.  
+Transpilers have a different set of parameters available for use.  
 Note that in transpilers the name does not matter, only types.
 
 | Parameter type  | Description |
@@ -30,6 +30,16 @@ Note that in transpilers the name does not matter, only types.
 | `IEnumerable<CodeInstruction>` | **Required.** The list of IL instructions of the original method. |
 | `ILGenerator` | The IL generator that is used to generate the Harmony patch. Use this to define labels. |
 | `MethodInfo` | The info pointing to the original method. |
+
+## ILManipulator parameters
+
+ILManipulators also have a unique set of parameters to other patch types. Same as transpilers, parameter names do not matter, only types.
+
+| Parameter type  | Description |
+| --------------- | ----------- |
+| `ILContext` | ILContext of the method you're manipulating, base to interact with the rest of MonoMod. |
+| `MethodBase` | MethodBase for the method you're manipulating. |
+| `ILLabel` | ILLabel to the end of the original method that you can emit a `br` to. For implementation details, see [[ the ILManipulators page | ILManipulators ]] |
 
 ## Some examples
 
@@ -59,6 +69,11 @@ static void Postfix(List<string> __result, Error error, int __state)
 // transpiler
 // - wants to use original method
 static IEnumerable<CodeInstruction> Transpiler(MethodBase original, IEnumerable<CodeInstruction> instructions)
+
+// ilmanipulator
+// - wants the ILContext of the method to manipulate it
+// - wants a label to the end of the original method to jump to
+static void ILManipulator(ILContext il, ILLabel retLabel)
 
 // finalizer
 // - wants the caught exception
