@@ -1,4 +1,7 @@
-In addition to the normal Harmony transpiler, HarmonyX provides the additional `ILManipulator` patch type, which enables the use of common MonoMod helpers such as `ILCursor`. These patches will allow you to receive an (optional) `ILContext` for the method you're patching as well as the (optional) `MethodBase` of the original method. 
+In addition to the normal Harmony transpiler, HarmonyX provides the additional `ILManipulator` patch type, which enables the use of common MonoMod helpers such as `ILCursor`. There are several optional parameters you can use in these patches:
+* `ILContext` - An ILContext for the method you're manipulating. Use this to interact with the rest of the MonoMod library.
+* `MethodBase` - The MethodBase of the original method you're manipulating.
+* `ILLabel` - A label to the end of the original. How this label is intended to be used will be discussed in a later section. Not much use in Reverse Patches.
 
 ILManipulators are meant as an alternative to Transpilers, and are fully integrated and compatible with everything else that Harmony provides.
 
@@ -9,6 +12,7 @@ Because of how prefixes, postfixes, and finalizers are applied to methods, they 
 
 * All `ret` opcodes in the method will have become `br` opcodes that branch to the beginning of where the postfixes and finalizers run.
   * This means that you should be careful about adding `ret` opcodes yourself, as that will skip all postfixes and finalizers applied to the method.
+  * You in order to avoid emitting `ret` opcodes yourself, you can use the optional `ILLabel` parameter to unconditionally branch to where postfixes and finalizers begin.
 * Since Harmony may have changed the method before your patch recieves it, the IL may not be exactly the same as what ILSpy/dnSpy/dotPeek tell you. 
   * If you need to see the exact IL Harmony generates, enable the `IL` log channel in your configs.
 
@@ -31,18 +35,18 @@ public class ExampleClassToBePatched
 public class PatchClass
 {
     // With the correct naming scheme
-    public static void ILManipulator(ILContext il, MethodBase original) { }
+    public static void ILManipulator(ILContext il, MethodBase original, ILLabel retLabel) { }
 
     // With the correct attribute applied to the method
     [HarmonyILManipulator]
-    public static void SomeOtherILManipulator(ILContext ctx, MethodBase orig) { } // parameter names can be anything
+    public static void SomeOtherILManipulator(ILContext ctx, MethodBase orig) { } // parameter names can be anything, all parameters are optional
 
     // As part of a reverse patch
     [HarmonyReversePatch]
     [MethodImpl(MethodImplOptions.NoInlining)] // make sure the method is never inlined so the patch as actually called in our code
     public static string ExampleMethodReverse()
     {
-        void Manipulator(ILContext il) { } // can be named anything, and all parameters are optional
+        void Manipulator(ILContext il) { } // manipulator method can be named anything, and all parameters are optional
 
         Manipulator(null); // get rid of compiler warning about unused method
         return default(string); // get rid of compiler error about no value being returned
