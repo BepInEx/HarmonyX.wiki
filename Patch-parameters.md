@@ -39,7 +39,7 @@ ILManipulators also have a unique set of parameters to other patch types. Same a
 | --------------- | ----------- |
 | `ILContext` | ILContext of the method you're manipulating, base to interact with the rest of MonoMod. |
 | `MethodBase` | MethodBase for the method you're manipulating. |
-| `ILLabel` | ILLabel to the end of the original method that you can emit a `br` to. For implementation details, see [[ the ILManipulators page | ILManipulators ]] |
+| `ILLabel` | ILLabel to the end of the original method that you can emit a `br` to. For implementation details, see [the ILManipulators page](https://github.com/BepInEx/HarmonyX/wiki/ILManipulators). |
 
 ## Some examples
 
