@@ -6,7 +6,7 @@
     1.2. [[ Prefixes are flowthrough | Prefix-changes ]]  
     1.3. [[ Targeting multiple methods with one patch | Multitargeted-patches]]  
     1.4. [[ Transpiler helpers | Transpiler-helpers ]]  
-    1.5  [[ ILManipulators | ILManipulators ]]
+    1.5.  [[ ILManipulators | ILManipulators ]]
 3. **Extending HarmonyX**  
     2.1. [[ Custom patcher backends | Custom-MethodPatcher ]]  
 4. **Misc**  
