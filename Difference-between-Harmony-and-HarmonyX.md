@@ -14,17 +14,17 @@ When applying multiple prefix patches on the same method, cancelling running a p
 Given the following pseudocode:
 
 ```csharp
-void Original();
+void Original(List<object> objects);
 
-bool Prefix1()
+bool Prefix1(List<object> objects)
 {
-    Console.WriteLine("Patch1");
+    Console.WriteLine("Patch1 with objects: " + objects);
     return false; // Skip running original
 }
 
-bool Prefix1()
+bool Prefix2(List<object> objects)
 {
-    Console.WriteLine("Patch2");
+    Console.WriteLine("Patch2 with objects: " + objects);
     return true;
 }
 ```
@@ -44,7 +44,7 @@ Patch2
 
 Consider a profiling library that applies Harmony patches to time execution time of a method. In that case, the library would install a prefix to capture the time when method execution started and prefix to capture the time when method code is done. Now, if another prefix were to be patched in that wanted to skip the original method, it would not only skip the original method, but it would also break the profiling library because it never got the start time nor any indication that original method was skipped.
 
-We have observed the same kind of issue while developing various BepInEx plugins and tools. Many developers assume that prefix and postfix behaviours are symmetric: if a postfix is run, many assume the prefix has been run as well. The issue gets complicated when developers don't even have a simple way to check if their prefix was skipped. Even with transpilers a proper workaround is not possible, as transpilers are applied on the original method only.
+We have observed the same kind of issue while developing various BepInEx plugins and tools. Many developers assume that prefix and postfix behaviours are always symmetric: if a postfix is run, many assume the prefix has been run as well. While Harmony doesn't always skip execution (as long as [a set of undocumented criteria is not true](https://github.com/pardeike/Harmony/blob/381b72c48a9929c55e3469d2bd50b3176a6d5f89/Harmony/Internal/MethodPatcher.cs#L614-L623)), they can lead to unpredictable results that are not properly documented. The issue gets complicated when developers don't even have a simple way to check if their prefix was skipped. Even with transpilers a proper workaround is not possible, as transpilers are applied on the original method only.
 
 ### Workaround
 
