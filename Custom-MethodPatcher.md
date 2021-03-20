@@ -3,7 +3,7 @@ The core benefit of HarmonyX is the ability to extend the patching backend to su
 Some use cases for specifying the custom patching backend:
 
 * Ability to patch mono internal calls and `DllImport` methods. A basic implementation already exists in HarmonyX: [`NativeDetourMethodPatcher`](https://github.com/BepInEx/HarmonyX/blob/master/Harmony/Public/Patching/NativeDetourMethodPatcher.cs)
-* Ability to patch Il2Cpp methods like managed methods. An example implementation with Il2CppUnhollower: [IL2CPPDetourMethodPatcher](https://github.com/BepInEx/BepInEx/blob/framework-il2cpp/BepInEx.IL2CPP/Hook/IL2CPPDetourMethodPatcher.cs)
+* Ability to patch Il2Cpp methods like managed methods. An example implementation with Il2CppUnhollower: [IL2CPPDetourMethodPatcher](https://github.com/BepInEx/BepInEx/blob/07a69cf99b29f123f480ef26eaffe63a6879aa46/BepInEx.IL2CPP/Hook/IL2CPPDetourMethodPatcher.cs)
 
 ## Basic usage
 
