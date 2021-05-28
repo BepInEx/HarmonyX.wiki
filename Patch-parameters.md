@@ -58,26 +58,26 @@ class Customer
 // - wants to change method argument `count`
 // - sets a state that can be accessed by the Postfix
 // - returns a boolean that controls if original is executed (true) or not (false)
-static bool Prefix(Customer __instance, List<string> __result, ref int count, out int __state)
+static bool Prefix(Customer __instance, List<string> __result, ref int count, out int __state);
 
 // postfix
 // - wants result and method argument `error`
 // - does not change any of those
 // - receives the state value that was set in the Prefix
-static void Postfix(List<string> __result, Error error, int __state)
+static void Postfix(List<string> __result, Error error, int __state);
 
 // transpiler
 // - wants to use original method
-static IEnumerable<CodeInstruction> Transpiler(MethodBase original, IEnumerable<CodeInstruction> instructions)
+static IEnumerable<CodeInstruction> Transpiler(MethodBase original, IEnumerable<CodeInstruction> instructions);
 
 // ilmanipulator
 // - wants the ILContext of the method to manipulate it
 // - wants a label to the end of the original method to jump to
-static void ILManipulator(ILContext il, ILLabel retLabel)
+static void ILManipulator(ILContext il, ILLabel retLabel);
 
 // finalizer
 // - wants the caught exception
 // - wants the 0th method argument (count)
 // - wants the myField
-static void Finalizer(ref Exception __exception, int __0, int ___myField)
+static void Finalizer(ref Exception __exception, int __0, int ___myField);
 ```
