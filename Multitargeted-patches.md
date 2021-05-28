@@ -1,6 +1,6 @@
 In some cases you may want to apply the same patch onto multiple methods easily. This is useful for patching similar getters or for quick logging. By default, Harmony does not allow you to mix multiple patch targets via multiple `HarmonyPatch` attributes -- instead they are all merged into one.
 
-HarmonyX lifts this limitation for **method attributes** to allow more concise patching syntax with [https://github.com/BepInEx/HarmonyX/wiki/Patching-with-Harmony#creating-an-instance-and-patching-methods](type-level patching).
+HarmonyX lifts this limitation for **method attributes** to allow more concise patching syntax with [type-level patching](https://github.com/BepInEx/HarmonyX/wiki/Patching-with-Harmony#creating-an-instance-and-patching-methods).
 
 ## How does it work?
 
