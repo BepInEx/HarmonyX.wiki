@@ -11,7 +11,7 @@ This table contains description of all parameters that are allowed in prefixes, 
 | Parameter name |  Type | Description |
 | -------------- | ----- | ----------- |
 | `__state`     | Any, defined by the patcher | A local state that is defined by. Use this to share data between different patch types. Remember to pass it by reference to be able to edit it. |
-| `__instance` | Type that declares the target method or `object`. | If method is an instance (i.e. not static), the parameter will have the instance of the class on which the original method is declared. If a method is static, will always be `null`. |
+| `__instance` | Type that declares the target method or `object`. | If the method being patched is an instance method (i.e. not static), the parameter will have the instance of the class on which the original method is declared. If the method is static, will always be `null`. |
 | `__result` | Return type of the original method | If method returns a value, this will contain the return value of the method. Changing it will change the return value of the method. |
 | `__originalMethod` | `MethodBase` | The `MethodBase` of the original method that was patched. Note that invoking it will invoke the Harmony patch too. **Cannot be passed by reference.** |
 | `__runOriginal` | `bool` | Behaves the same as return value of the prefix. If set to `false`, original method code is not run. Use this in prefix to determine if a patch before yours wishes to skip running the original method. |
