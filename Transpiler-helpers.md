@@ -87,10 +87,10 @@ To move within the instructions, you can use the following methods:
 
 `Match*` methods take an array of `CodeMatch` instances that represent full or partial matches of an IL instruction. You can think of `CodeMatch` as a glob pattern for an instruction. With `CodeMatch`, you can match an instruction as follows:
 
-* match by just the opcode: for example `new CodeMatch(OpCode.Ldfld)` matches any `ldfld` instruction not caring about the operand;
+* match by just the opcode: for example `new CodeMatch(OpCodes.Ldfld)` matches any `ldfld` instruction not caring about the operand;
 * match by just operand: for example `new CodeMatch(null, 10)` matches any instruction that has integer `10` as the operand;
-* by both the opcode and operand: for example `new CodeMatch(OpCode.Ldstr, "Test")` will match `ldstr "Test"`
-* by an arbitrary predicate: for example `new CodeMatch(i => i.opcode == OpCode.Ldfld)` will match if the opcode of the instruction is `ldfld`. You can use any of the [`CodeInstructionExtensions`](https://harmony.pardeike.net/api/HarmonyLib.CodeInstructionExtensions.html) helpers here and more complex logic
+* by both the opcode and operand: for example `new CodeMatch(OpCodes.Ldstr, "Test")` will match `ldstr "Test"`
+* by an arbitrary predicate: for example `new CodeMatch(i => i.opcode == OpCodes.Ldfld)` will match if the opcode of the instruction is `ldfld`. You can use any of the [`CodeInstructionExtensions`](https://harmony.pardeike.net/api/HarmonyLib.CodeInstructionExtensions.html) helpers here and more complex logic
 
 With `Match*` methods, you can combine multiple `CodeMatch`es to match a string of instuctions.
 
@@ -101,9 +101,9 @@ Examples:
 ```cs
 new CodeMatcher(instructions)
     .MatchForward(false, // false = move at the start of the match, true = move at the end of the match
-        new CodeMatch(OpCode.Ldstr),
-        new CodeMatch(OpCode.Call, AccessTools.Method(typeof(Foo), "Foo")),
-        new CodeMatch(OpCode.Ret))
+        new CodeMatch(OpCodes.Ldstr),
+        new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(Foo), "Foo")),
+        new CodeMatch(OpCodes.Ret))
 ```
 
 will match the following code:
@@ -149,9 +149,9 @@ Examples:
 ```cs
 new CodeMatcher(instructions)
     .MatchForward(false, // false = move at the start of the match, true = move at the end of the match
-        new CodeMatch(OpCode.Ldstr),
-        new CodeMatch(OpCode.Call, AccessTools.Method(typeof(Foo), "Foo")),
-        new CodeMatch(OpCode.Ret))
+        new CodeMatch(OpCodes.Ldstr),
+        new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(Foo), "Foo")),
+        new CodeMatch(OpCodes.Ret))
     .SetOperandAndAdvance("Woo!")
 ```
 
