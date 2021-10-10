@@ -53,7 +53,7 @@ HarmonyX supports patching on all architectures that MonoMod supports. At the ti
 
 ### Why another fork of Harmony? What did you change?
 
-**NOTE**: HarmonyX design is strongly motivated by our needs in BepInEx that arised over time. While Harmony aims at general runtime patching, our target is to make Harmony "modding-framework-friendly". You might not agree with all our changes, but they proved to be useful enough to warrant a custom fork.
+**NOTE**: HarmonyX design is strongly motivated by our needs that arose over time working with BepInEx. While Harmony aims at general runtime patching, our target is to make Harmony "modding-framework-friendly". You might not agree with all our changes, but they proved to be useful enough to warrant a custom fork.
 
 Without a long essay on the history of BepInEx Harmony forks and our needs to integrate it with MonoMod, here are some points:
 
