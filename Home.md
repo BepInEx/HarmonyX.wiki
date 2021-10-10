@@ -11,7 +11,7 @@ A library for patching, replacing and decorating .NET methods during runtime pow
 
 ### Where should I start?
 
-This wiki contains information related to HarmonyX -- that is, the extensions we added to the library. When it comes to base Harmony features, we attempt to keep our API consistent with latest Harmony code. Because of that, you can use official Harmony docs.
+This wiki contains information related to HarmonyX -- that is, the extensions we added to Harmony 2. When it comes to base Harmony features, we attempt to keep our API consistent with latest Harmony code. Because of that, you can use official Harmony docs.
 
 As such:
 
