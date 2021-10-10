@@ -1,5 +1,5 @@
 > **NOTE**: This documentation refers to HarmonyX 2.1 and newer.  
-> You can still use the information for Harmony 2 as core API is the same, but note that some of API might be missing.  
+> You can still use the information for Harmony 2 as core API is the same, but note that some of the API might be missing.  
 
 <p align="center">
     <img src="https://github.com/BepInEx/HarmonyX/raw/master/logo.png" alt="HarmonyX"  />
@@ -11,7 +11,7 @@ A library for patching, replacing and decorating .NET methods during runtime pow
 
 ### Where should I start?
 
-This wiki contains information related to HarmonyX -- that is, the extensions we added to Harmony 2. When it comes to base Harmony features, we attempt to keep our API consistent with the latest Harmony code. Because of that, you can use official Harmony docs.
+This wiki contains information related to HarmonyX -- that is, the extensions we added to Harmony 2. We attempt to keep our API consistent with the latest Harmony code when it comes to base Harmony features. Because of that, you can use official Harmony docs.
 
 As such:
 
@@ -20,14 +20,14 @@ As such:
 
 ### About HarmonyX
 
-If you develop in C# and your code is loaded as a module/plugin into a host application, you can use HarmonyX (later referred to as Harmony) to alter the functionality of all the available assemblies of that application. Where other patch libraries simply allow you to replace the original method, Harmony goes one step further and gives you:
+If you develop in C# and your code is loaded as a module/plugin into a host application, you can use HarmonyX (later referred to as Harmony) to alter the functionality of all the available assemblies of that application. Where other patch libraries allow you to replace the original method, Harmony goes one step further and gives you:
 
 * A way to keep the original method intact
-* Execute your code before and/or after the original method
+* Execute your code before or after the original method
 * Modify the original with IL code processors
 * Have multiple Harmony patches co-exist and don't conflict with each other
 
-HarmonyX builds on top the original [Harmony](https://github.com/pardeike/Harmony) library, extending and streamlining its features. Most importantly, you get
+HarmonyX builds on top of the original [Harmony](https://github.com/pardeike/Harmony) library, extending and streamlining its features. Most importantly, you get
 
 * Better logging via streamlined API
 * Helper methods for creating patches
@@ -53,15 +53,15 @@ HarmonyX supports patching on all architectures that MonoMod supports. At the ti
 
 ### Why another fork of Harmony? What did you change?
 
-**NOTE**: HarmonyX design is strongly motivated by our needs that arose over time working with BepInEx. While Harmony aims at general runtime patching, our target is to make Harmony "modding-framework-friendly". You might not agree with all our changes, but they proved to be useful enough to warrant a custom fork.
+**NOTE**: HarmonyX design is strongly motivated by our needs that arose over time working with BepInEx. While Harmony aims at general runtime patching, our target is to make Harmony "modding-framework-friendly". You might not agree with all our changes, but they proved useful enough to warrant a custom fork.
 
-Without a long essay on the history of BepInEx Harmony forks and our needs to integrate them with MonoMod, here are some of our goals with HarmonyX:
+Without an extended essay on the history of BepInEx Harmony forks and our needs to integrate them with MonoMod, here are some of our goals with HarmonyX:
 
 * Logging: current Harmony 2 logging system is primitive and not enough for modding frameworks. We added a custom extendable logging system to facilitate custom log levels, lazy logging and multiple log targets.
-* Remove "global patch state": in modding frameworks, there is only one source of Harmony. Instead of the slowdown of serializing patch state and handle version incompatibilities we prefer assembly shimming.
+* Remove "global patch state": in modding frameworks, there is only one source of Harmony. Instead of the slowdown of serializing patch state and handle version incompatibilities, we prefer assembly shimming.
 * Interop with [MonoMod.RuntimeDetours](https://github.com/MonoMod/MonoMod) to support modding communities that use it primarily.
 * Remove duplicated code between MonoMod and Harmony where possible: IL parsing, delegate generation should be done by only one library. We use MonoMod.RuntimeDetour to its full capabilities to remove duplicated code from Harmony.
-* Don't hide useful code, allow extendability: most internal patching code is made public as helpers. Custom patching backends can be implemented to support patching new methods (e.g. native methods and Il2Cpp methods)
+* Don't hide useful code, allow extendability: most internal patching code is made public as helpers. HarmonyX users can implement custom patching backends to support patching new methods (e.g. native methods and Il2Cpp methods)
 * Helper methods to make life easier: unpatching current instance, patching specific type, emitting calls to a delegate, code matching.
 
-For a more specific explanation of more technical changes, refer to [[ implementation difference outline | Difference-between-Harmony-and-HarmonyX ]].
+For a specific explanation of more technical changes, refer to [[ implementation difference outline | Difference-between-Harmony-and-HarmonyX ]].
