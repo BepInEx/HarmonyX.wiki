@@ -11,11 +11,11 @@ A library for patching, replacing and decorating .NET methods during runtime pow
 
 ### Where should I start?
 
-This wiki contains information related to HarmonyX -- that is, the extensions we added to Harmony 2. When it comes to base Harmony features, we attempt to keep our API consistent with latest Harmony code. Because of that, you can use official Harmony docs.
+This wiki contains information related to HarmonyX -- that is, the extensions we added to Harmony 2. When it comes to base Harmony features, we attempt to keep our API consistent with the latest Harmony code. Because of that, you can use official Harmony docs.
 
 As such:
 
-* If you're looking for base Harmony guide, use [official Harmony 2 documentation](https://harmony.pardeike.net/articles/intro.html)
+* If you're looking for the base Harmony guide, use [official Harmony 2 documentation](https://harmony.pardeike.net/articles/intro.html)
 * Use this wiki to check the additions and extensions introduced by HarmonyX. Check the links in the sidebar for all topics.
 
 ### About HarmonyX
@@ -42,7 +42,7 @@ HarmonyX is based on [MonoMod](https://github.com/MonoMod/MonoMod), a robust too
 
 ### Prerequisites
 
-HarmonyX works on any games that support running code in .NET. Currently HarmonyX is built against the following targets:
+HarmonyX works on any games that support running code in .NET. Currently, HarmonyX is built against the following targets:
 
 * .NET Framework 3.5
 * .NET Framework 4.0
@@ -55,13 +55,13 @@ HarmonyX supports patching on all architectures that MonoMod supports. At the ti
 
 **NOTE**: HarmonyX design is strongly motivated by our needs that arose over time working with BepInEx. While Harmony aims at general runtime patching, our target is to make Harmony "modding-framework-friendly". You might not agree with all our changes, but they proved to be useful enough to warrant a custom fork.
 
-Without a long essay on the history of BepInEx Harmony forks and our needs to integrate it with MonoMod, here are some points:
+Without a long essay on the history of BepInEx Harmony forks and our needs to integrate them with MonoMod, here are some of our goals with HarmonyX:
 
 * Logging: current Harmony 2 logging system is primitive and not enough for modding frameworks. We added a custom extendable logging system to facilitate custom log levels, lazy logging and multiple log targets.
-* Remove "global patch state": in modding frameworks there is only one source of Harmony. Instead of slowdown of serializing patch state and handle version incompatibilities we prefer assembly shimming.
+* Remove "global patch state": in modding frameworks, there is only one source of Harmony. Instead of the slowdown of serializing patch state and handle version incompatibilities we prefer assembly shimming.
 * Interop with [MonoMod.RuntimeDetours](https://github.com/MonoMod/MonoMod) to support modding communities that use it primarily.
-* Remove duplicated code between MonoMod and Harmony where possible: IL parsing, delegate generation should be done by only one library. We use MonoMod.Common to its full capabilities to remove duplicated code from Harmony.
-* Don't hide useful code, allow extendability: most of internal patching code is made public as helpers. Custom patching backends can be implemented to support patching new methods (e.g. native methods and il2cpp methods)
-* Helper methods to make life easier: unpatch current instance, patch specified type, emit call to a delegate, code matching. We've seen too many plugin makers call `instance.UnpatchAll` thinking it will unpatch just the current instance. 
+* Remove duplicated code between MonoMod and Harmony where possible: IL parsing, delegate generation should be done by only one library. We use MonoMod.RuntimeDetour to its full capabilities to remove duplicated code from Harmony.
+* Don't hide useful code, allow extendability: most internal patching code is made public as helpers. Custom patching backends can be implemented to support patching new methods (e.g. native methods and Il2Cpp methods)
+* Helper methods to make life easier: unpatching current instance, patching specific type, emitting calls to a delegate, code matching.
 
 For a more specific explanation of more technical changes, refer to [[ implementation difference outline | Difference-between-Harmony-and-HarmonyX ]].
