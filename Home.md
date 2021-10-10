@@ -1,5 +1,5 @@
 > **NOTE**: This documentation refers to HarmonyX 2.1 and newer.  
-> You can still use it as core API is the same, but note that some of API might be missing.  
+> You can still use the information for Harmony 2 as core API is the same, but note that some of API might be missing.  
 
 <p align="center">
     <img src="https://github.com/BepInEx/HarmonyX/raw/master/logo.png" alt="HarmonyX"  />
