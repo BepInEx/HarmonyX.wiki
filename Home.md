@@ -25,16 +25,16 @@ If you develop in C# and your code is loaded as a module/plugin into a host appl
 * A way to keep the original method intact
 * Execute your code before and/or after the original method
 * Modify the original with IL code processors
-* Multiple Harmony patches co-exist and don't conflict with each other
+* Have multiple Harmony patches co-exist and don't conflict with each other
 
 HarmonyX builds on top the original [Harmony](https://github.com/pardeike/Harmony) library, extending and streamlining its features. Most importantly, you get
 
 * Better logging via streamlined API
-* Helper methods to make 
+* Helper methods for creating patches
 * Easy extendibility to support patching special methods (like IL2CPP methods)
-* Reduce overall complexity and code duplication by using helpers from MonoMod instead of reimplementing them
+* Reduced overall complexity and code duplication by using helpers from MonoMod instead of reimplementing them
 
-At the same time, HarmonyX is based on [MonoMod](https://github.com/MonoMod/MonoMod), a robust tool for patching .NET assemblies. With it, you get additional features such as
+HarmonyX is based on [MonoMod](https://github.com/MonoMod/MonoMod), a robust tool for patching .NET assemblies. With it, you get additional features such as
 
 * Ability to target methods marked with `extern`
 * Ability to use HarmonyX in environments where dynamic code generation is not supported (e.g. Unity's .NET Standard 2.0 API)
