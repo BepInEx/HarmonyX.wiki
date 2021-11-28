@@ -105,3 +105,4 @@ var moveNext = AccessTools.EnumeratorMoveNext(enumeratorMethod);
     ```
 
     In this case the compiler will generate the correct postfix that wraps the original method's enumerator in your own.
+* When writing transpilers, it might be useful to view the automatically generated enumerators. If you're using dnSpy, you can disable decompiling yields and enable viewing compiler generated types 
