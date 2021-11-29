@@ -8,7 +8,8 @@
     1.4. [[ Patching enumerators | Enumerator-patches ]]  
     1.5. [[ Transpiler helpers | Transpiler-helpers ]]  
     1.6. [[ ILManipulators | ILManipulators ]]  
-    1.7. [[ Extended patch targets | Valid-patch-targets ]]
+    1.7. [[ Extended patch targets | Valid-patch-targets ]]  
+    1.8. [[ New patch attributes | Patch-attributes ]]
 3. **Extending HarmonyX**  
     2.1. [[ Custom patcher backends | Custom-MethodPatcher ]]  
 4. **Misc**  
