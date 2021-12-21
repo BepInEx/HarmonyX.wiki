@@ -134,3 +134,41 @@ One of the major issues we've had with Harmony when developing plugins is loggin
 This change is breaking in a way that while `FileLog` and `Harmony.DEBUG` do exist, they do nothing reasonable in code. So, if logging is needed, you have to set it up the new way.
 
 Alternatively, if you're using BepInEx, instead of setting up logging yourself, use the config options provided. BepInEx already integrates Harmony logging into itself thanks to the new system.
+
+
+## `instance.UnpatchAll(string)` is marked as obsolete and produces compile errors
+### Description
+
+Calling `instance.UnpatchAll()` where `instance` is a `Harmony` instance produces a compilation error.
+
+### Example
+
+```cs
+var instance = new Harmony("my-instance");
+instance.PatchAll(); // Other patch methods, etc
+
+// Error: Use UnpatchSelf() to unpatch the current instance. The functionality to unpatch either other ids or EVERYTHING has been moved the static methods UnpatchID() and UnpatchAll() respectively
+instance.UnpatchAll();
+
+// Correct alternative
+instance.UnpatchSelf();
+```
+
+### Rationale
+
+From our experience with modding and providing development support, the original `UnpatchAll(string)` is **very often misinterpreted**. The original behaviour of `UnpatchAll(string)` depends on the parameter:
+
+* If parameter is a string, the method unpatches *any instance with the given ID*
+* If parameter is `null`, the method unpatches *all instances*
+
+The latter option along with `UnpatchAll(string)` being an instance method caused major misinterpretation by many mod developers: many assumed that calling `instance.UnpatchAll()` will unpatch *only the `instance`*. As such, many developers tend to ship plugins that accidentally unpatch all other patches as well.
+
+HarmonyX already provides `instance.UnpatchSelf()` as a clear alternative that unpatches the current instance. However, this doesn't account for previous vanilla Harmony users trying to use HarmonyX. As such, it was deemed better to mark original `UnpatchAll(string)` as obsolete altogether. With this, plugin authors will be alerted of the issue and suggested a fix.
+
+### Workaround
+
+Use one of the new methods depending on your needs:
+
+* `instance.UnpatchSelf()`: Use if you need to unpatch the *current instance*
+* `Harmony.UnpatchID(string)`: Use if you need to unpatch a *specific instance by ID*
+* `Harmony.UnpatchAll()`: Use if you need to unpatch *all Harmony instances currently loaded*. **This will unpatch even those instances that aren't owned by you! You are responsible for restoring the instances!**
