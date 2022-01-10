@@ -19,6 +19,7 @@ This table contains description of all parameters that are allowed in prefixes, 
 | `__<idx>` where `<idx>` is an integer. | Same type as original method's argument at index `<idx>`. | Original method's argument located at index `<idx>`. The index is zero-based, where method's first argument is at index `0`. |
 | `<name>` where it is a valid argument name | Same type type as original method's argument with name `<name>`. | Original method's argument with the name `<name>`. |
 | `___<name>` where `<name>` is the name of a field inside the declaring class. | Same type as the field `<name>` in declaring class of the original method. | This will contain a value of any field with name `<name>` that is declared in the type where the original method resides. You can access and modify field values this way. |
+| `__args` | `object[]` | All arguments of the original methods as an `object[]` array. Allows handling changing parameters or patching methods with different parameters. |
 
 ## Transpiler parameters
 
