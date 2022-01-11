@@ -59,7 +59,7 @@ Without an extended essay on the history of BepInEx Harmony forks and our needs 
 
 * Logging: current Harmony 2 logging system is primitive and not enough for modding frameworks. We added a custom extendable logging system to facilitate custom log levels, lazy logging and multiple log targets.
 * Remove "global patch state": in modding frameworks, there is only one source of Harmony. Instead of the slowdown of serializing patch state and handling version incompatibilities, we prefer assembly shimming (as it is also very viable in modding context).
-* Interop with [MonoMod.RuntimeDetours](https://github.com/MonoMod/MonoMod) to support modding communities that use it primarily.
+* Interop with [MonoMod.RuntimeDetours](https://github.com/MonoMod/MonoMod) so that Harmony patches won't overwrite `Detour`s and `ILHook`s.
 * Remove duplicated code between MonoMod and Harmony where possible: IL parsing, delegate generation should be done by only one library. We use MonoMod.RuntimeDetour to its full capabilities to remove duplicated code from Harmony.
 * Don't hide useful code, allow extendability: most internal patching code is made public as helpers. HarmonyX users can implement custom patching backends to support patching new methods (e.g. native methods and Il2Cpp methods)
 * Helper methods to make life easier: unpatching current instance, patching specific type, emitting calls to a delegate, code matching.
