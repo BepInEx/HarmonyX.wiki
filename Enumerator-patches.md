@@ -97,8 +97,8 @@ var moveNext = AccessTools.EnumeratorMoveNext(enumeratorMethod);
     static IEnumerator MyWrapper(IEnumerator result)
     {
         // Run original enumerator code
-        foreach (var e in result)
-           yield return e;
+        while (result.MoveNext())
+            yield return result.Current;
         
         // Run your postfix
     }
