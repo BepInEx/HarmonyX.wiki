@@ -69,13 +69,13 @@ You can use a normal `HarmonyPatch` attribute and specify `MethodType.Enmerator`
 // This will transpile MoveNext of `TargetClass.SomeEnumerator`
 [HarmonyTranspiler]
 [HarmonyPatch(typeof(TargetClass), "SomeEnumerator", MethodType.Enumerator)]
-static IEnumerable<CodeInstruction> TranspileMoveNext(IEnumrable<CodeInstruction>);
+static IEnumerable<CodeInstruction> TranspileMoveNext(IEnumerable<CodeInstruction>);
 
 
 // NOTE THE DIFFERENCE: This will transpile `TargetClass.SomeEnumerator` which only has `new SomeEnumerator_Impl()`!
 [HarmonyTranspiler]
 [HarmonyPatch(typeof(TargetClass), "SomeEnumerator")]
-static IEnumerable<CodeInstruction> TranspileMoveNext(IEnumrable<CodeInstruction>);
+static IEnumerable<CodeInstruction> TranspileMoveNext(IEnumerable<CodeInstruction>);
 ```
 
 If you prefer manual patching, use `AccessTools.EnumeratorMoveNext(MethodBase)` to obtain the `MoveNext` method reference:
