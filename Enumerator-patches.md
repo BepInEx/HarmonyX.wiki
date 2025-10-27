@@ -94,11 +94,11 @@ var moveNext = AccessTools.EnumeratorMoveNext(enumeratorMethod);
     ```cs
     [HarmonyPostfix]
     [HarmonyPatch(typeof(TargetClass), "SomeEnumerator")]
-    static IEnumerator MyWrapper(IEnumerator result)
+    static IEnumerator MyWrapper(IEnumerator __result)
     {
         // Run original enumerator code
-        while (result.MoveNext())
-            yield return result.Current;
+        while (__result.MoveNext())
+            yield return __result.Current;
         
         // Run your postfix
     }
