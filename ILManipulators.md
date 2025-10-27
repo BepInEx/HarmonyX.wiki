@@ -59,6 +59,6 @@ TODO: Write comprehensive examples unique to HarmonyX
 To see more details about implementation of MonoMod's ILContext and its helpers to manipulate it, please reference:
 
 * [Unit Tests for HarmonyX](https://github.com/BepInEx/HarmonyX/blob/master/HarmonyTests/Patching/Assets/PatchClasses.cs#L1266)
-* [R2wiki Page on Manipulating IL](https://github.com/risk-of-thunder/R2Wiki/wiki/Working-with-IL)
+* [R2wiki Page on Manipulating IL](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/C%23-Programming/IL-Hooking/)
 
 TODO: Find more resources for MonoMod's helpers
