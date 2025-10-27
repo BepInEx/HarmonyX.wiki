@@ -3,7 +3,7 @@
 By default, Harmony provides two ways to apply a patch: *attribute-based targeting an assembly* via `PatchAll(Assembly)` overloads and *manual* via `Patch` overloads. In some cases these options are not enough because
 
 * the assembly is too big to be iterated at an acceptable speed with `PatchAll`;
-* `PatchAll` triggers type resolving for all types inside an assembly, which can in turn trigger unnecessary assembly resolving. This is especially unwanted in cases where you want to control when assemblies get loaded (for example in case of [BepInEx preloader patchers](https://bepinex.github.io/bepinex_docs/master/articles/dev_guide/preloader_patchers.html));
+* `PatchAll` triggers type resolving for all types inside an assembly, which can in turn trigger unnecessary assembly resolving. This is especially unwanted in cases where you want to control when assemblies get loaded (for example in case of [BepInEx preloader patchers](https://docs.bepinex.dev/master/articles/dev_guide/preloader_patchers.html));
 * `Patch` is too verbose.
 
 In these cases you can make use of *attribute-based patching targeting a type*.
